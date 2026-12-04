@@ -1,0 +1,567 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>De emprendedor a CEO</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@400;500;600&display=swap">
+<style>
+:root{--tinta:#0C1630;--teal:#2B8698;--teal-osc:#1F6877;--violeta:#7B5CC4;--fondo:#F8F7FC;--papel:#FFFFFF;--linea:#DCDDE8;--suave:#ECEBF5;--muted:#5C6074;
+--rojo:#B3261E;--rojo-f:#FBE7E5;--ambar:#8A6100;--ambar-f:#FFF5D6;--verde:#1E7B34;--verde-f:#E3F4E6;
+--degrade:linear-gradient(135deg,#1B4E9F,#7B5CC4 55%,#C84FAE);--display:"Cormorant Garamond",Georgia,serif;--texto:"Outfit","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 17px/1.55 var(--texto)}
+.barra{height:6px;background:var(--degrade)}
+.env{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.sup{display:flex;align-items:center;gap:12px;padding-block:18px}
+header.sup a{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+header.sup img{width:44px;height:44px}
+.marca{font-size:14px;color:var(--muted);line-height:1.3}.marca b{display:block;color:var(--tinta);font-size:15px;font-weight:600}
+nav.menu{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--linea);margin-bottom:28px;scrollbar-width:none}
+nav.menu a{flex:none;padding:10px 12px;color:var(--muted);text-decoration:none;font-size:15px;font-weight:500;border-bottom:3px solid transparent}
+nav.menu a[aria-current=page]{color:var(--tinta);border-bottom-color:var(--teal)}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,8vw,62px)}h2{font-size:clamp(30px,6vw,42px)}h3{font-size:25px}
+.bajada{font-size:18px;color:var(--muted);max-width:62ch;margin:10px 0 0}
+.etq{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-osc);margin-bottom:6px}
+section.vista{padding-bottom:56px}
+.herr{margin-top:34px}
+.herr>h3{margin-bottom:4px}
+.campo{background:var(--papel);border:1px solid var(--linea);border-radius:10px;padding:16px 18px;margin-top:14px;min-width:0}
+.campo label,.tit{display:block;font-weight:600;font-size:17px}
+.ayuda{display:block;color:var(--muted);font-size:15px;font-weight:400;margin-top:2px}
+textarea,input[type=text],input[type=date],select{width:100%;font:400 17px/1.45 var(--texto);color:var(--tinta);background:var(--fondo);border:1px solid var(--linea);border-radius:6px;padding:9px 11px;margin-top:8px}
+textarea{resize:vertical;min-height:64px;overflow:hidden}
+:focus-visible{outline:3px solid var(--violeta);outline-offset:2px}
+.dos,.tres{display:grid;gap:14px}.dos{grid-template-columns:repeat(2,minmax(0,1fr))}.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dos>*,.tres>*{min-width:0}
+.res{background:var(--tinta);color:#fff;border-radius:10px;padding:18px 20px;margin-top:14px}
+.res .num{font-family:var(--display);font-size:40px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.res .sub{color:#C9D0E0;font-size:15px}
+.res p{margin:8px 0 0}
+.regla{border-left:4px solid var(--teal);background:var(--papel);padding:12px 16px;margin-top:14px;border-radius:0 8px 8px 0;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+.card{display:block;background:var(--papel);border:1px solid var(--linea);border-radius:10px;padding:18px;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--teal)}.card p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.card .n{font-size:13px;color:var(--teal-osc);font-weight:600}
+button{font:600 16px var(--texto);border-radius:6px;padding:10px 15px;cursor:pointer;border:1px solid var(--linea);background:var(--papel);color:var(--tinta)}
+button.prin{background:var(--teal-osc);border-color:var(--teal-osc);color:#fff}
+button.chico{font-size:14px;padding:6px 10px;font-weight:500;margin-top:10px}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:24px}
+.nota{font-size:14px;color:var(--muted)}
+.item{border-top:1px solid var(--suave);padding-top:14px;margin-top:14px}.item:first-child{border-top:0;margin-top:0;padding-top:0}
+.scroll{overflow-x:auto;margin-top:10px;border:1px solid var(--linea);border-radius:8px;background:var(--papel)}
+table.flujo{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+table.flujo th,table.flujo td{border-bottom:1px solid var(--suave);padding:4px;white-space:nowrap}
+table.flujo th:first-child,table.flujo td:first-child{position:sticky;left:0;background:var(--papel);text-align:left;font-weight:500;padding-left:10px;min-width:150px;z-index:1}
+table.flujo thead th{background:var(--suave);font-weight:600}
+table.flujo input{width:92px;margin:0;padding:5px 6px;font-size:14px;text-align:right}
+table.flujo tr.calc td{font-weight:600;text-align:right;padding-right:8px}
+table.flujo td.neg{background:var(--rojo-f);color:var(--rojo)}
+table.flujo tr.grupo td{background:var(--fondo);font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.org{display:grid;gap:12px;margin-top:12px}
+.org .fila{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.caja{background:var(--papel);border:2px solid var(--linea);border-radius:8px;padding:12px;text-align:center;min-width:0}
+.caja b{display:block;font-size:15px}
+.caja.mia{border-color:var(--tinta)}
+.caja.circ{border-color:var(--teal);box-shadow:0 0 0 4px #2B869833}
+.caja label{display:flex;gap:6px;align-items:center;justify-content:center;font-size:14px;font-weight:400;margin-top:6px;cursor:pointer}
+.caja.dg{max-width:260px;margin:0 auto;width:100%}
+.sem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.sem .campo{margin-top:0;border-top-width:6px}
+.sem .v{border-top-color:#2FA84F}.sem .a{border-top-color:#F5C400}.sem .r{border-top-color:#E5322B}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-weight:500;cursor:pointer}
+.chk input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:#1F6877}
+.estado{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;padding:3px 10px;border-radius:99px}
+.estado.ok{background:var(--verde-f);color:var(--verde)}.estado.no{background:var(--ambar-f);color:var(--ambar)}
+.estado.medio{background:#E8EEF8;color:#1B4E9F}
+.estado.bajo{background:#FDECEC;color:#B42318}
+.sig{margin:8px 0 0;padding-left:22px;font-size:16px}.sig li{margin-top:4px}
+fieldset{border:0;padding:0;margin:0}fieldset[disabled]{opacity:.45}
+.pasos{display:grid;gap:6px;margin-top:6px;font-variant-numeric:tabular-nums}
+.paso{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #2A3654;padding:6px 0;font-size:16px}
+.paso span:last-child{font-weight:600;white-space:nowrap}
+.paso.total{border-bottom:0;padding-top:10px}
+.paso.total span:last-child{font-family:var(--display);font-size:38px;line-height:1}
+.tarea{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:end;margin-top:10px}
+.tarea label{font-size:15px;font-weight:500}
+.navpie{display:flex;justify-content:space-between;gap:16px;margin-top:34px;border-top:1px solid var(--linea);padding-top:18px}
+.navpie a{display:block;color:var(--teal-osc);font-weight:600;text-decoration:none;max-width:46%;line-height:1.35}
+.navpie a:last-child{text-align:right}
+.navpie a span{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.navpie a:last-child span{justify-content:flex-end}
+.navpie a:first-child span::before{content:"←"}
+.navpie a:last-child span::after{content:"→"}
+@media(max-width:640px){.navpie{flex-direction:column;gap:20px}.navpie a{max-width:100%;text-align:left!important}.navpie a span,.navpie a:last-child span{justify-content:flex-start!important}}
+.grupo-ini{margin-top:26px}.grupo-ini>.etq{margin-bottom:0}
+.cards{margin-top:10px}
+@media(max-width:640px){.tarea{grid-template-columns:minmax(0,1fr) 90px}}
+footer.pie{margin-top:44px;border-top:1px solid var(--linea);padding-top:24px;padding-bottom:30px;display:flex;align-items:center;gap:14px}
+footer.pie img{width:32px;height:32px;flex:none}
+footer.pie b{display:block;font-family:var(--display);font-weight:700;font-size:18px;color:var(--tinta)}
+footer.pie p{margin:3px 0 0;font-size:14px;color:var(--muted);line-height:1.5}
+@media(max-width:640px){footer.pie{align-items:flex-start}}
+.solo-imp{display:none}
+@media(max-width:640px){.dos,.tres,.cards,.sem{grid-template-columns:minmax(0,1fr)}.org .fila{grid-template-columns:repeat(2,minmax(0,1fr))}.org .fila .caja:last-child{grid-column:1/-1}body{font-size:16px}}
+@media print{@page{size:A4;margin:12mm}body{background:#fff;font-size:11pt}nav.menu,.acciones,footer.pie,button{display:none!important}.solo-imp{display:block;font-size:10pt;color:#555;margin-bottom:6pt}.campo,.res,.herr{break-inside:avoid}textarea,input{background:#fff!important;border:0!important;border-bottom:1px solid #bbb!important;border-radius:0!important}.res,.barra,.caja,.sem .campo,td.neg{-webkit-print-color-adjust:exact;print-color-adjust:exact}.scroll{overflow:visible}}
+</style>
+<div class="barra"></div>
+<div class="env">
+<header class="sup"><a href="#inicio"><img src="data:image/png;base64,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" alt="HR Strategy Partners"><span class="marca"><b>HR Strategy Partners</b>De emprendedor a CEO · Caro Navamuel</span></a></header>
+<main>
+<section class="vista" id="v-inicio">
+<h1>De emprendedor a CEO</h1>
+<p class="bajada">Ya demostraste que tenés el coraje para crear un negocio de la nada en el norte. Estas herramientas son para construir la estructura que te devuelva la libertad.</p>
+<div class="grupo-ini"><span class="etq">Bloque 2 · El cambio de identidad</span><div class="cards"><a class="card" href="#valor"><h3>Tu valor hora como CEO</h3><p>Cuánto vale tu hora y cuánta plata pierde tu empresa cuando la usás en tareas operativas.</p></a></div></div>
+<div class="grupo-ini"><span class="etq">Bloque 4 · Los 5 sistemas esenciales</span><div class="cards"><a class="card" href="#ficha"><h3>Ficha de Resultado por Puesto</h3><p>Talento: misión, tres métricas y límites de autoridad.</p></a><a class="card" href="#embudo"><h3>Embudo de Conversión de 4 Pasos</h3><p>Marketing y Ventas: los cuatro números de la semana.</p></a><a class="card" href="#flujo"><h3>Cuentas separadas y Flujo a 13 Semanas</h3><p>Finanzas: tu sueldo fijo y el pozo de caja antes de caer.</p></a><a class="card" href="#miercoles"><h3>El Bloque Blindado</h3><p>Expansión: elegí tu día y tu horario para lo que viene.</p></a><a class="card" href="#organigrama"><h3>El Organigrama de Cajas Vacías</h3><p>Qué caja vas a soltar en los próximos 90 días.</p></a></div></div>
+<div class="grupo-ini"><span class="etq">Bloque 5 · Romper el paradigma del control</span><div class="cards"><a class="card" href="#regla70"><h3>La Regla del 70%</h3><p>Qué tareas se delegan desde el lunes.</p></a><a class="card" href="#semaforo"><h3>Semáforo de Decisiones y Protocolo 1-3-1</h3><p>Quién decide qué, y cómo te traen lo importante.</p></a></div></div>
+<div class="grupo-ini"><span class="etq">Bloque 6 · Las dos bases de la transición</span><div class="cards"><a class="card" href="#mapa"><h3>Mapa Estratégico de 1 Página</h3><p>Dónde estás, a dónde vas en 12 meses y tus 3 Rocas.</p></a><a class="card" href="#filtro"><h3>Filtro Pre-Automatización de las 3 E</h3><p>Eliminar, estandarizar y recién después automatizar.</p></a></div></div>
+<div class="grupo-ini"><span class="etq">Bloque 7 · La IA y el verdadero diferencial</span><div class="cards"><a class="card" href="#estandares"><h3>Tus 3 Estándares No Negociables</h3><p>Lo que tu competencia no puede copiar.</p></a></div></div>
+<div class="grupo-ini"><span class="etq">Tu plan de salida</span><div class="cards"><a class="card" href="#resumen"><h3>Tu Plan Estratégico de Salida</h3><p>Todo lo que completaste en estas herramientas, en una sola página para imprimir o compartir con tu equipo.</p></a></div></div>
+<p class="nota" style="margin-top:22px">Todo lo que escribís queda guardado solo en este dispositivo. </p>
+</section>
+<section class="vista" id="v-valor" hidden>
+<div class="solo-imp">HR Strategy Partners · De emprendedor a CEO</div>
+<span class="etq">Bloque 2 · El cambio de identidad</span>
+<h2>Tu valor hora como CEO</h2>
+<p class="bajada">Cuánta plata le cuesta a tu empresa que sigas actuando como empleado operativo.</p>
+<div class="herr">
+<div class="campo"><label for="retiro">¿Cuánto dinero neto querés o necesitás retirar de tu empresa por mes?<span class="ayuda">Lo que necesitás para vivir como querés vivir. En pesos.</span></label><input type="text" inputmode="numeric" id="retiro" data-k="retiro" autocomplete="off"></div>
+<div class="res" id="vhRes"></div>
+</div>
+<div class="herr"><h3>Tareas de bajo valor que hiciste esta semana</h3>
+<p class="nota">Cotizar fletes, responder precios por Instagram, ir a buscar un repuesto, ir al banco. Anotá cuántas horas te llevó cada una.</p>
+<div class="campo" id="tvLista"></div>
+<div class="res" id="tvRes"></div></div>
+<div class="herr"><h3>Tareas de alto valor que venís pateando</h3>
+<p class="nota">Negociar con un proveedor, entrevistar a un jefe de operaciones, ver qué producto te deja margen negativo, un café con un cliente grande.</p>
+<div class="campo"><label for="caras">¿En qué vas a usar las horas que recuperes?</label><textarea id="caras" data-k="caras"></textarea><p class="nota" id="carasNota" style="margin:8px 0 0"></p></div>
+<div class="res" id="roiRes"></div></div>
+<div class="regla">Si una tarea cuesta menos por hora de lo que vale tu cabeza estratégica, tenés que sistematizarla y sacártela de encima en los próximos treinta días.</div>
+<div class="acciones"><button data-limpiar="valor">Limpiar</button><span class="nota">Se guarda solo en este dispositivo.</span></div>
+<nav class="navpie" data-nav="valor" aria-label="Herramientas"></nav>
+</section>
+<section class="vista" id="v-ficha" hidden>
+<div class="solo-imp">HR Strategy Partners · De emprendedor a CEO</div>
+<span class="etq">Bloque 4 · Sistema de Talento</span>
+<h2>Ficha de Resultado por Puesto</h2>
+<p class="bajada">Si vos no definís qué significa hacer bien el trabajo, el empleado define su propio estándar.</p>
+<div class="herr"><p class="nota">Media carilla por persona. Prohibido escribir "tareas administrativas generales".</p>
+<div id="fichas"></div><button class="chico" id="addFicha">Agregar otro puesto</button></div>
+
+
+<div class="acciones"><button data-limpiar="ficha">Limpiar</button><span class="nota">Se guarda solo en este dispositivo.</span></div>
+<nav class="navpie" data-nav="ficha" aria-label="Herramientas"></nav>
+</section>
+<section class="vista" id="v-embudo" hidden>
+<div class="solo-imp">HR Strategy Partners · De emprendedor a CEO</div>
+<span class="etq">Bloque 4 · Sistema de Marketing y Ventas</span>
+<h2>Embudo de Conversión de 4 Pasos</h2>
+<p class="bajada">Si no medís estos cuatro escalones, sos un pasajero en tus propios ingresos.</p>
+<div class="herr"><p class="nota">Cuatro números para medir todas las semanas.</p>
+<div class="campo"><label for="emSem">Semana</label><input type="date" id="emSem" data-k="emSem">
+<div class="dos" style="margin-top:6px">
+<div><label for="em1">1. Prospectos<span class="ayuda">Personas o empresas nuevas que preguntaron.</span></label><input type="text" inputmode="numeric" id="em1" data-k="em1"></div>
+<div><label for="em2">2. Presupuestos en menos de 2 horas<span class="ayuda">Cotizaciones formales enviadas a tiempo.</span></label><input type="text" inputmode="numeric" id="em2" data-k="em2"></div>
+<div><label for="em3">3. Seguimientos a las 48 horas<span class="ayuda">A cuántos llamaste para cerrar.</span></label><input type="text" inputmode="numeric" id="em3" data-k="em3"></div>
+<div><label for="em4">4. Cierres<span class="ayuda">Cuántos compraron.</span></label><input type="text" inputmode="numeric" id="em4" data-k="em4"></div>
+<div><label for="emT">Ticket promedio<span class="ayuda">Cuánto gastó cada cliente, en pesos.</span></label><input type="text" inputmode="numeric" id="emT" data-k="emT"></div>
+</div></div>
+<div class="res" id="emRes"></div></div>
+
+
+<div class="acciones"><button data-limpiar="embudo">Limpiar</button><span class="nota">Se guarda solo en este dispositivo.</span></div>
+<nav class="navpie" data-nav="embudo" aria-label="Herramientas"></nav>
+</section>
+<section class="vista" id="v-flujo" hidden>
+<div class="solo-imp">HR Strategy Partners · De emprendedor a CEO</div>
+<span class="etq">Bloque 4 · Sistema de Finanzas</span>
+<h2>Cuentas separadas y Flujo a 13 Semanas</h2>
+<p class="bajada">Tener plata en la caja hoy no significa que estés ganando plata.</p>
+<div class="herr"><div class="campo"><label class="chk"><input type="checkbox" id="fSep" data-k="fSep">Ya no pago gastos de mi casa con la tarjeta o la cuenta de la empresa.</label>
+<label for="fSueldo" style="margin-top:12px">Mi sueldo fijo como gerente<span class="ayuda">Aunque sea austero al principio.</span></label><input type="text" inputmode="numeric" id="fSueldo" data-k="fSueldo"></div>
+<div class="campo"><label for="fIni">Saldo de caja hoy</label><input type="text" inputmode="numeric" id="fIni" data-k="fIni">
+<p class="nota" style="margin:10px 0 0">Entradas por fecha de cobro, no por fecha de factura. Si la caja se pone en rojo, ves el pozo antes de caer.</p>
+<div class="scroll"><table class="flujo" id="flujo"></table></div></div></div>
+
+
+<div class="acciones"><button data-limpiar="flujo">Limpiar</button><span class="nota">Se guarda solo en este dispositivo.</span></div>
+<nav class="navpie" data-nav="flujo" aria-label="Herramientas"></nav>
+</section>
+<section class="vista" id="v-miercoles" hidden>
+<div class="solo-imp">HR Strategy Partners · De emprendedor a CEO</div>
+<span class="etq">Bloque 4 · Sistema de Expansión</span>
+<h2>El Bloque Blindado</h2>
+<p class="bajada">Si la expansión no está en tu calendario, no existe. Elegí vos el día y el horario: lo que importa es que sea fijo.</p>
+<div class="herr"><div class="campo"><label for="mDia">¿Qué día de la semana vas a blindar?</label><select id="mDia" data-k="mDia"><option value="">Elegí un día</option><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option></select>
+<div class="dos" style="margin-top:12px">
+<div><label for="mHoraIni">Desde</label><input type="time" id="mHoraIni" data-k="mHoraIni"></div>
+<div><label for="mHoraFin">Hasta</label><input type="time" id="mHoraFin" data-k="mHoraFin"></div>
+</div></div>
+<div class="campo"><label class="chk"><input type="checkbox" id="mBlq" data-k="mBlq"><span id="mBlqTxt">Ya lo bloqueé en mi agenda, sin celular operativo y fuera de la oficina.</span></label></div></div>
+<div class="herr"><h3>Qué vas a hacer con ese tiempo</h3>
+<p class="nota">Solo esto se trabaja en ese bloque.</p>
+<div class="campo"><label for="mActSel">Elegí de la lista</label><select id="mActSel"><option value="">Agregar una actividad...</option><option>Buscar un cliente o alianza nueva</option><option>Entrevistar para un puesto clave</option><option>Revisar precios y rentabilidad</option><option>Diseñar o mejorar un proceso</option><option>Visitar a un cliente grande</option><option>Planificar una expansión o nueva sucursal</option><option>Capacitarte vos</option><option>Trabajar en tu Mapa Estratégico</option></select>
+<div id="mActLista" style="margin-top:4px"></div></div>
+<div class="campo"><label for="mProy">Otras que consideres pertinentes para el crecimiento de tu empresa</label><textarea id="mProy" data-k="mProy"></textarea></div></div>
+
+
+<div class="acciones"><button data-limpiar="miercoles">Limpiar</button><span class="nota">Se guarda solo en este dispositivo.</span></div>
+<nav class="navpie" data-nav="miercoles" aria-label="Herramientas"></nav>
+</section>
+<section class="vista" id="v-organigrama" hidden>
+<div class="solo-imp">HR Strategy Partners · De emprendedor a CEO</div>
+<span class="etq">Bloque 4 · Los 5 sistemas</span>
+<h2>El Organigrama de Cajas Vacías</h2>
+<p class="bajada">Tu foto de hoy, y la caja que vas a soltar primero.</p>
+<div class="herr"><p class="nota">Marcá las cajas que hoy dependen directamente de vos. Después elegí una sola de las de abajo: la que más energía te drena.</p>
+<div class="org" id="org"></div>
+<div class="dos"><div class="campo"><label for="orgQuien">¿Quién la va a ocupar?</label><input type="text" id="orgQuien" data-k="orgQuien"></div><div class="campo"><label for="orgFecha">Fecha límite (90 días)</label><input type="date" id="orgFecha" data-k="orgFecha"></div></div>
+<div class="campo"><label for="orgHoras">¿Cuántas horas por semana le dedicás hoy a esa caja?</label><input type="text" inputmode="decimal" id="orgHoras" data-k="orgHoras"></div>
+<div class="res" id="orgRes"></div>
+<div class="regla">No se delega toda la empresa de golpe. Se delega una caja por trimestre.</div></div>
+
+<div class="acciones"><button data-limpiar="organigrama">Limpiar</button><span class="nota">Se guarda solo en este dispositivo.</span></div>
+<nav class="navpie" data-nav="organigrama" aria-label="Herramientas"></nav>
+</section>
+<section class="vista" id="v-regla70" hidden>
+<div class="solo-imp">HR Strategy Partners · De emprendedor a CEO</div>
+<span class="etq">Bloque 5 · Romper el paradigma del control</span>
+<h2>La Regla del 70%</h2>
+<p class="bajada">Si nadie lo hace tan bien como vos, no sos un genio: sos un pésimo maestro.</p>
+<div class="herr"><p class="nota">Si alguien de tu equipo puede hacerla al 70% de como la harías vos, y el resultado cumple con lo que el cliente necesita, se delega.</p>
+<div id="t70"></div><button class="chico" id="add70">Agregar otra tarea</button>
+<div class="res" id="r70Res" aria-live="polite"></div></div>
+
+<div class="acciones"><button data-limpiar="regla70">Limpiar</button><span class="nota">Se guarda solo en este dispositivo.</span></div>
+<nav class="navpie" data-nav="regla70" aria-label="Herramientas"></nav>
+</section>
+<section class="vista" id="v-semaforo" hidden>
+<div class="solo-imp">HR Strategy Partners · De emprendedor a CEO</div>
+<span class="etq">Bloque 5 · Romper el paradigma del control</span>
+<h2>Semáforo de Decisiones</h2>
+<p class="bajada">Tres niveles de decisión para que tu equipo deje de golpearte la puerta.</p>
+<div class="herr"><p class="nota">Escribí qué decisiones de tu empresa van en cada luz.</p>
+<div class="sem">
+<div class="campo v"><label for="sV">Luz verde<span class="ayuda">Decisiones diarias chicas. Deciden ellos y te enterás a fin de mes en el reporte.</span></label><textarea id="sV" data-k="sV"></textarea></div>
+<div class="campo a"><label for="sA">Luz amarilla<span class="ayuda">Salen de lo común pero no ponen en riesgo la empresa. Deciden, resuelven y te avisan.</span></label><textarea id="sA" data-k="sA"></textarea></div>
+<div class="campo r"><label for="sR">Luz roja<span class="ayuda">Riesgo, contrataciones o inversiones. Te las traen con el Protocolo 1-3-1.</span></label><textarea id="sR" data-k="sR"></textarea></div>
+</div></div>
+<div class="herr"><h3>Protocolo 1-3-1</h3>
+<p class="nota">El formato con el que tu equipo te trae una decisión de luz roja. No lo completás vos: lo usa tu equipo cuando te traen el problema.</p>
+<div class="campo"><ol class="sig">
+<li><b>1 problema</b>, definido con claridad.</li>
+<li><b>3 alternativas</b>, pensadas por quien trae el problema.</li>
+<li><b>1 recomendación</b>: cuál elegiría y por qué.</li>
+</ol></div></div>
+<div class="regla">Cuando alguien se equivoca en luz amarilla, no le saques la tarea. Revisá el criterio con él. Ese margen perdido es el costo de formar a un futuro encargado.</div>
+
+<div class="acciones"><button data-limpiar="semaforo">Limpiar</button><span class="nota">Se guarda solo en este dispositivo.</span></div>
+<nav class="navpie" data-nav="semaforo" aria-label="Herramientas"></nav>
+</section>
+<section class="vista" id="v-mapa" hidden>
+<div class="solo-imp">HR Strategy Partners · De emprendedor a CEO</div>
+<span class="etq">Bloque 6 · Las dos bases de la transición</span>
+<h2>Mapa Estratégico de 1 Página</h2>
+<p class="bajada">Un plan estratégico que no entra en una carilla no sirve para nada. Con números reales.</p>
+<div class="herr"><h3>Dónde estamos hoy</h3>
+<div class="dos">
+<div class="campo"><label for="eFact">Facturación promedio de los últimos seis meses</label><input type="text" inputmode="numeric" id="eFact" data-k="eFact"></div>
+<div class="campo"><label for="eMarg">Margen neto actual (%)<span class="ayuda">Lo que te queda por cada $100 que facturás, después de pagar sueldos, impuestos, proveedores y todo lo demás. No hace falta el número exacto del contador: una estimación tuya alcanza.</span></label><input type="text" inputmode="decimal" id="eMarg" data-k="eMarg" placeholder="Ej: 30"></div>
+<div class="campo"><label for="eCli">Clientes activos</label><input type="text" inputmode="numeric" id="eCli" data-k="eCli"></div>
+<div class="campo"><label for="eFreno">¿Qué nos frena hoy?</label><select id="eFreno" data-k="eFreno"><option value="">Elegí una opción</option><option>Nos falta venta</option><option>Nos falta capacidad de producción</option><option>Nos falta capital de trabajo</option></select></div>
+</div></div>
+<div class="herr"><h3>A dónde vamos en 12 meses</h3>
+<div class="campo"><label for="mObj">Tu objetivo en una frase<span class="ayuda">Más allá de la plata: ¿quién querés ser en 12 meses?</span></label><textarea id="mObj" data-k="mObj"></textarea></div>
+<div class="tres">
+<div class="campo"><label for="mFact">Facturación objetivo</label><input type="text" inputmode="numeric" id="mFact" data-k="mFact"></div>
+<div class="campo"><label for="mMarg">Margen neto objetivo (%)<span class="ayuda">Tu meta de ganancia por cada $100 que factures, después de pagar todo.</span></label><input type="text" inputmode="decimal" id="mMarg" data-k="mMarg" placeholder="Ej: 30"></div>
+<div class="campo"><label for="mHoras">Horas semanales en la operación</label><input type="text" inputmode="numeric" id="mHoras" data-k="mHoras"></div>
+</div>
+<div class="campo"><label for="mFecha">Fecha</label><input type="date" id="mFecha" data-k="mFecha"></div>
+<div class="res" id="metaRes"></div></div>
+<div class="herr"><h3>Cómo llegamos: las 3 Rocas del trimestre</h3>
+<p class="nota">Máximo tres prioridades. Todo lo demás espera al trimestre que viene.</p>
+<div class="campo"><label for="r1">Roca 1</label><input type="text" id="r1" data-k="r1"><label for="r2" style="margin-top:10px">Roca 2</label><input type="text" id="r2" data-k="r2"><label for="r3" style="margin-top:10px">Roca 3</label><input type="text" id="r3" data-k="r3"></div>
+<div class="res" id="rocasRes"></div></div>
+
+
+<div class="acciones"><button data-limpiar="mapa">Limpiar</button><span class="nota">Se guarda solo en este dispositivo.</span></div>
+<nav class="navpie" data-nav="mapa" aria-label="Herramientas"></nav>
+</section>
+<section class="vista" id="v-filtro" hidden>
+<div class="solo-imp">HR Strategy Partners · De emprendedor a CEO</div>
+<span class="etq">Bloque 6 · Las dos bases de la transición</span>
+<h2>Filtro Pre-Automatización de las 3 E</h2>
+<p class="bajada">La tecnología nunca corrige la falta de dirección; la amplifica.</p>
+<div class="herr"><p class="nota">Si automatizás un proceso desordenado, generás caos a velocidad digital.</p>
+<div class="campo"><label for="eProc">Proceso que querés automatizar</label><input type="text" id="eProc" data-k="eProc"></div>
+<div class="campo"><label for="e1">1. Eliminar<span class="ayuda">Pasos que se hacen "porque siempre se hizo así" y no le agregan valor al cliente ni al control.</span></label><textarea id="e1" data-k="e1"></textarea></div>
+<div class="campo"><label for="e2">2. Estandarizar<span class="ayuda">Quién hace qué, en qué tiempo, con qué criterio de calidad y qué competencia necesita.</span></label><textarea id="e2" data-k="e2"></textarea>
+<label for="e2f" style="margin-top:10px">Inicio de la prueba manual de 30 días</label><input type="date" id="e2f" data-k="e2f">
+<label class="chk"><input type="checkbox" id="e2ok" data-k="e2ok">Probado a mano durante 30 días: es rentable, claro y predecible.</label></div>
+<fieldset id="e3set"><div class="campo"><label for="e3">3. Escalar y automatizar<span class="ayuda">Se habilita cuando el proceso manual funciona.</span></label><textarea id="e3" data-k="e3"></textarea></div></fieldset>
+</div>
+
+<div class="acciones"><button data-limpiar="filtro">Limpiar</button><span class="nota">Se guarda solo en este dispositivo.</span></div>
+<nav class="navpie" data-nav="filtro" aria-label="Herramientas"></nav>
+</section>
+<section class="vista" id="v-estandares" hidden>
+<div class="solo-imp">HR Strategy Partners · De emprendedor a CEO</div>
+<span class="etq">Bloque 7 · La IA y el verdadero diferencial</span>
+<h2>Tus 3 Estándares No Negociables</h2>
+<p class="bajada">Las tres reglas de experiencia al cliente que tu empresa cumple aunque llueva, truene o sea viernes a última hora.</p>
+<div class="herr" id="estandares"></div>
+<div class="res" id="stRes"></div>
+<div class="regla">"Brindamos excelente calidad y calidez" lo pone cualquiera y no significa nada. Lo que tu competencia no puede copiar es la disciplina con la que tu equipo cumple tus estándares todos los días.</div>
+
+<div class="acciones"><button data-limpiar="estandares">Limpiar</button><span class="nota">Se guarda solo en este dispositivo.</span></div>
+<nav class="navpie" data-nav="estandares" aria-label="Herramientas"></nav>
+</section>
+<section class="vista" id="v-resumen" hidden>
+<div class="solo-imp">HR Strategy Partners · De emprendedor a CEO</div>
+<span class="etq">Tu plan de salida</span>
+<h2>Plan Estratégico de Salida</h2>
+<p class="bajada">Una estrategia responde tres preguntas: dónde estás, a dónde vamos y cómo llegamos. Esto es lo que le mostrás a tu equipo. Tu valor hora y tu sueldo son datos tuyos, no del equipo — quedan en tus propias herramientas y no entran acá.</p>
+<div class="herr" id="resumenCuerpo"></div>
+<div class="acciones"><button class="prin" id="btnCopiar" type="button">Copiar para tu equipo</button><button data-pdf id="btnImprimir" type="button">Imprimir / Guardar como PDF</button></div>
+<div class="campo" id="resumenTextoWrap" hidden><label for="resumenTexto">Texto para pegar en WhatsApp o mail</label><textarea id="resumenTexto" readonly rows="12"></textarea></div>
+<nav class="navpie" data-nav="resumen" aria-label="Herramientas"></nav>
+</section>
+</main>
+<footer class="pie"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAARl0lEQVR42u1bCXhURbauqntvb0lnIwkowzaySAIoj7iMytB8fINv/NBBZhKDYUAFCasgW0YRu1tlEHceAokDM98IKKQZn8DIE2VMwhqYsGUDIogkJIR0SNLpJN19t3pVt7uhA71FIOTNm8sXbve91fdWnTrnP+f8pwqAfx//vw/Yua/DEGNyMgFoKbeQd6d6rltAalIqJtcx7REEEP9LCACTAVtSLSghKQFay604zZImhfO73NRcJiEplfwG4FQLkG+nQG6LALARI1N+PjIXjBbbvYwFoCrX1q32h5YEh52JAaKgYck1hDiXLoptiu3D1fVKi76CxfbPyxuVxxoMBhmaodylBaAM3AyAGbg7ijGG37xx8UGxVRoru7CBzOMwFrLxGlYDEJ1TWQYMQkDFcEpHRIknPcL1HMOUIhXcq44CXw9eHHcEQqhojhFglJxqgeFqUqcJwGg0ImrYZs8MbX/n3DBXjTwViChdx+oSeaHNgRh4jGHBEZWaLWN1uIphGSsQcAsLIGJ1KBK2ohgggH5QgkPJ+UEow+ERqii1U2qtRyqwBSUIfxo2v0fxVUGTs/kWaMRNCyA3FTNpFvcMfb605BHepjLpmIhf8WKbTcUxW3TRTO7QqehQ7969HR3SpmqsK/206UHBJqVjAU6M4PRRDtn+HYgWXx++tPsBpU0uZmAalO6IAKh6mwia01nIffdEP3uV+gM1iBwviC0VETFoxcMztFt9B03V12DMR/SzNdmAU8vAVWDzeoSEpHxyNgCDWQG+q7NbWVmpvbJB9wxug0v1XGz/Ftm2XerXvDAls885+lwTRVvYeZ6DqDxG3s/ZC4unr5txSsqZeeryp4tPZQDk046AF0V0KqyfImCqXRQAfUH05JsNU04ubq4vXtyMT75pne2LP50yeDoget6xY4du9Usllk/mVOLseaVrdu8+EeHtZy5RTTopt9KdUnX3fq8orIgqXtaQc2EZxsWvNW0r3FUYpfTNp81tHfy6t/b0fDfzRPEHmWWu7KwTT17TjGuzdbuOPJ93HF9R/3TZkha+OMtWdmTN971uqxBSPYNfa/z25ysyT1avnH7y/Kql++/xqvpPUfObwZ88I1YEcWTtD4NKs5qryF9t0aoL99wWIXhtfvXK/Xebpx+reWv68VM57+2I76xZD6wNbiEc/ktpj9Is+5nSJc21hZ9U/KwjmIDCkXY5QemDBw9qL51lv5GwzCcMbBqZueipegpSZvNo8U4JYLQZitQkHnp+SK39vvO/JEgh6n7o/s2pU1a9t+83/ZJRHhRe/OI+S9bUI/wHxn0/7xTA6YhJePpy6KOzA8qW2IVjr9Ztpw7e14PclN2/nPnNi1mZJXjp3G//806rfShzKFpZPb6SeIfCZdVzbmqi3HaP4VtvHew567l90rxp/1jdVQd/vRCOvHJ5XWlWKy5b39BHcaFB8CDgjXIlOoO48mxLtogl6+MTei2iGmEyGaSuKgCDCUjUVfd40rVAlPn6ljP8OppKuyPNDgiADtRiSZNffnnPg4CNGaeOEOc88cRAFw1XOzXk7GhcT/pGuYfej/R2CBFtLyWouv+65L3Lj9DssUOm4LX9Zyd9lT9p8u5yCNuHv139oCoPSW+LFlorChfW7A/mFll/tk8SHGnBK3n31l5iRqm4tt9RGis/X0lk5GBCSyLSN5kNkj8Gh6pmGb1PTCiQFtF3GxStzL/hnrXcEDY7RH6NsAxkRi+Z9a6ETaWr6pPgPFhO+xCSS/C6vdQpf189IWPXlaKiIg4ocX3nRXqhZjes3EHhH7H66KIrjYf/0JDjC5LBNAAWEBqL/JD5TcbODI6RN6ekpAhUKAUFwQOeV2bmT4iKjItXR/M7F7yWcknJUN2zRQWHP5x35KkobXwPETd8nbkypZIGKV5NoISK2WyWty8//Shs093vFFpF0QUEFkGo0yI1AOq2CL3qx56/PX4IDoQub/vAOT7EdLCjIXQdzqreCnkunbxvDnmf4NOvG0GQqLHy/fezv0oBjDZWq1dvot8TE604GNNL/2+yCW+7HBE5riY+WcnxCRnq5gGMyv2WZsksO/U5rXY8XLmf5vtug/K5uVFKl9uiP8Yt+uwo1HODHvRcr3b2XKN1xv+lrQblfZ899Oie5edG0sGHwiRrssI3QE0ct1mvio4uWXE5RXlvbvsxt/tSV5egdNZml37Ni62t81/odkz5kSU1JPUkyrjR7mgSeUgILYXobn+QELrJ3tYkSjLmAz1Dxri51dUqtsiNxQ1y1doGsSr7ily5zipW/blVaroIXdpkey346sDHNX3MZmINChUXAJPSFLzCw55OONIi2BzOJvwEvZ5Q1p4EamcCBZ6ZdkqiASJURNUfUI9gCU07ScRsZIBZWZag/5wCMBIk95EEg/FTHKthBYj3TV6VPMf31sHcyp41exv/EQUTBl05Xz+FNH7DAEguAvybAlVzCnrUZA4vrD0KJDDaDaYWHEgAkOilRG1zVPq2IVoVXK+AItGKgjBYNdkthMACIi3IDINgkuRdksCRdgLGGqMbjOmf2LdvX/aRtN7V2xad2Ygk9k1Jkkf4G8z1B60tKGrOgkJZgNPI2JCHYVZwqb0JeDo/zbQ7VgYwDiJcEi5f4x4g/YdBIKQU6eCJbwomARkBRLSICErGnpqCSM99+/4oUpsXRXxZJBpGfKGOti+zpOKQDpE+l5VLWaSKObexNt6TJd6IAUaTeyqbG+QegFVBNoK7EBoAfTQAX51lhnoNuz2SpefypGRWIUwIWAYTED0YDrFUSKR/UMk5+gKWnn8EfVlKviKEIwiGY1GWneFMDSVflUFq4AUGcaDVCrsrN0zXcIBtH/sTAbic0SKZCjWAjfR7UlIoKbs9najMHADaCFVTQcHDyuz5tlo0JU+gAkBBVKDN6XJFQSpM2eXhGbzPEOlU8QIeL0CRaIB8RvEdhGUmYBg4OPMwz5CDV8jUANwmx7pZaD8C8B52J69xiQjU2h12+t0MTGEx6zREc4o8uFjtWjpj6p5LhBWFxOAIOwoJnkIsOMFAXnIBBsKAIOjiJcnFuKi5DFq/pCSdfGA4DmGiFJHYCSZgl9ZgI/WU2J6M4p4JgR5WYUSAgpOR1UCSQYTb3V9zU2wAdwRkielQ5EcAEPKktIVQ5NNaTkcTEzJYBGhSwZIzj62A3ldxIhvYDQK2TWgl7+bGMG3xYxB9BvGrLrEVYIkoASfaOL24YNxryScoJoRbKxTIQxDwr8g3dEYXqRLaSLwUH6OJdAcypORF/oUhAAwZFVBpW96BoO0MsXlS/iNeEROFZcgsInEJZPWDdHp3OFqmFEGuEwAgjRnqB5rPNPI1h8gUQKIxjOQE43XqCK2quzBlojF5O8UFggnhU3EulcbtgYQWd1zjRwBeW1druSa5kQc2no/zxYbQgRCZPwYBfYwm9/23Rx69/v6MSd9OkgEaZLO7lGpRcrkB+4nhJZbRAImD3y34eMQs7/U1M49vU6PoCS3WWgMtPfr7rb/Da+uQB3FUVZAaNikmkHRNHa4KwEwXJ5CJHtY7+vL5izXA4QS93dFhWVgCoABHEdzR5oyhM9Rw2MHEPaSVysutiGSJ8qWzPEfvyx4QtPgzAeVPBk6HAKnniOwVq+7jqnDaIuB6h93+W4Kiz+9ee3bF47NgnW8uETgOcGsZiS96QYI/cXdzlz1eAHuVGvmwCcrpjy+NrJdkoYkEI8M8cXpYWiYrLo4IgQQaFMFr9S0iPVssZcqZxH9YAjjEMyQlmKJtqf//XneYTyNh+C+eY79z4ObTOlW36OofHJOVMZjywyA4DB5wxUMdoqPpvt/3sHqIE7+5AKZhL0VuoorFvCT8Airh8VocngaQ7suBMYlaCG0jyN4o5EYdED2axJCDfr/rzEAS7+czQ4YM4dVa5lMqnFa7MLViV4XabA5NzXkjRRJAPUzqyGVUYzzVLf/ZIA176R21ms3nJTiC9JUjiCGFwwVQECSdlwMhE5lVWcJQ1upUajfmJEA/+QImZiI7BV7wieYUqcb0YjY189YWBkfcu3+/ayzlK4MRtDTwouRHRQVWk+eOILFAnm947FcA3qgvsZvma8BodKMyLSluv2kJSUIQ9VdjhiWpDu+3rYAlNQ31SLIUsNOCLHPEkyCev5Yw0dSXsk0TFw2tgir8Pyo2Gtjr+QXuokfgOMCS6h5bxeazIzRcpA7pxV3+8od2naVEKD3v+ejpfwLJ2VTfzE9SrtclwBBkJI2eL8rYdQGxyO9CCMiAiyJ2XhAk3Oj2LjeG2IjDVwTgvECiVmu7iM7DO0RGsdlOfKUGIqbfZ++XDKLhcSBeoKzODYCOBjGjhbfZEl63FdHvaSFT+1FGZYaGPLtpbf+0zY24tFTlDveCm0FOThGXm1uqCtShUPfdRYxcxt0msGoX7SjSVR7EWtoumPq7l+RhlWXOuaZt8yuyvUXcsBnhpxZ+mTTg2S/wQy9sSXdzhcYuWxAJVELPXXIm/cv5l/Cu5RVJHVxEYSThOwD3pm/aO+iZTRUso/DiKHRSEFRLwiRWg7fxEp6hqlqUFt80+/TpT2eXFly/qiWMwkgypJld37v0SyRWPyDl+c1pwANGwdPCoIFJqPteOeHgUoY4GDXuCZPlTYtK0rWq2EER8aos+rPkZEsHWW0aE5DT4Ikbdw5M31JXebBSSy4yAHcNejxQKZ9O0vnzWPPn2Wes62cV7/Bd2dKh2qAxqYxSE/BX9/WYTWL4+CfX7X2fcGbSiJRPuiwWZGYeZYknk3a/d+J9kn11u3uQZhY1l7KQnEYIQHz4hc9m9J/0FR4z+/NxvsWTrnR4Pccnfygat3HeJbxh0fHZ3nWMN/dkgv4UA++bvOXL/ukWfprxi4FdTQjewW9eeWjAmpmnhTVzTn4RttsLw7CoC0D79+/XD87Yempg+taq5R9t795VXKO36rs5Jy/+gxmlVatmlJSeOHEpgi6gDGeJDAqj5kxibgAee+wx+4Th0WPp0u6N/3Tto0IoKDCLo+7gggk682lkqeyGVXsTqo/F7ie5C4roZxt7//13tRIm59aW8r14MNWY239Aem7NwGctlTPf/vtgt5kQIXSqd8DQq94fvZY/YPn0Ez+umH6y+r+WFvQLhfq3RAhZb+/oPTjDUt4/PVd4YuH2CfBqZfn2m4QvqL2x4MA447SjzjczjxXTJXy3dfDXC6GwcFfU8OcsX/TP2ImHTd66hmJE+za3UiPc/t37zB0kH8iacWD165lleNn0w5+THELbKYNvvz+Asr0EG6Zvm0lMAvd/Zov1lzP/NlnFwnYe5KcLwz1oX29D9laAxXMLMuY+t6/25ecPSK/O3jfd3wJu0Cn7BajNQxP5vVme+86ue747aX+PB+rxSGr7Pj6KW75pYvzWfqNHO33zi1GjDMrqj8TEZOwmYb01B5NCvnqr0wUFNFW+tpKDoLlm1qz83wlt+FUNGzmYga6//awPv3DxsjEXjO5dKvin7iu6eTVVqsdpEhX/4/O3P3qhrtXMy6oxQHY1qTm0JT6S3bpiykOHHyULlzrSw7y885q/bj33gMspP0NqahlqThfDYv7b2Bj4+jsfji68frMGuNNbZswKy2qWqSB+88rOIWcvtr7ocEnpEKkTkexq4xA6pmGZIxoOlEZyXCV5cR2CklNNinAOl6iJ0qkTnU6hF6mQDiO82gOk1PQfKlajY7BYp1Fxn/VMRBtWrBhdek3dTSDYKpE7smnKvbyuDANPzZ4GImPm/vcDjc3iWEGURxPicAgDYCJDNgFRhaWIRTdPsYgBREBkj4hAq0i1KoRKyaAL4qI0X+d8aDh6zZ8bkdFouiV7hW7rtjlFI/JJkEUCJd/rHImpX80+EFdeYUuwNTuisYA0DqcoJUTreJUW2/r1j7K+O2dkoyTfuHCLbpszd/Vtc/6eT9cdUXC7HthC4QplqClJ616e839s42TQ9xGO2mgykSX4ye3enUTSb7OJbH9yFy267GrUfx//asf/ApyFDCf60H5OAAAAAElFTkSuQmCC" alt="HR Strategy Partners"><div><b>HR Strategy Partners</b><p>Si querés seguir esta conversación con nosotras: carolina@hrstrategypartners.com.ar</p><p>hrstrategypartners.com.ar</p></div></footer>
+</div>
+<script>
+(function(){
+var K='hrsp-emprendedor-ceo-v2',s={},V=['inicio','valor','ficha','embudo','flujo','miercoles','organigrama','regla70','semaforo','mapa','filtro','estandares','resumen'];
+try{s=JSON.parse(localStorage.getItem(K))||{}}catch(e){s={}}
+function g(){try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function n(v){var d=String(v==null?'':v).replace(/[^\d,]/g,'').replace(',','.');var r=parseFloat(d);return isNaN(r)?null:r}
+function ars(v){return '$ '+Math.round(v).toLocaleString('es-AR')}
+function pct(a,b){return b>0?Math.round(a/b*100)+'%':'—'}
+function grow(t){t.style.height='auto';t.style.height=t.scrollHeight+2+'px'}
+var hooks=[];
+function bind(e){var k=e.getAttribute('data-k');if(e.type==='checkbox'){e.checked=!!s[k];e.addEventListener('change',function(){s[k]=e.checked;g();run()})}else{if(s[k]!=null)e.value=s[k];e.addEventListener('input',function(){s[k]=e.value;g();if(e.tagName==='TEXTAREA')grow(e);run()})}}
+function run(){hooks.forEach(function(f){f()})}
+/* valor hora */
+function vh(){var r=n(s.retiro);return r?r/160*4:null}
+hooks.push(function(){var r=n(s.retiro),b=document.getElementById('vhRes');b.textContent='';if(!r){b.appendChild(el('div','sub','Escribí tu retiro mensual para ver la cuenta.'));return}
+var base=r/160,ceo=base*4,p=el('div','pasos');
+[['Tu retiro mensual',ars(r)],['Dividido 160 horas de trabajo al mes',ars(base)+' por hora'],['Por 4, porque tu hora de dirección tiene que generar cuatro veces su costo',ars(ceo)+' por hora']].forEach(function(x){var d=el('div','paso');d.appendChild(el('span','',x[0]));d.appendChild(el('span','',x[1]));p.appendChild(d)});
+var t=el('div','paso total');t.appendChild(el('span','','El valor de tu hora como CEO'));t.appendChild(el('span','',ars(ceo)));p.appendChild(t);b.appendChild(p)});
+(function(){var w=document.getElementById('tvLista');s.tv=s.tv&&s.tv.length===3?s.tv:[{},{},{}];
+s.tv.forEach(function(o,i){var f=el('div','tarea'),a=el('div'),b=el('div'),la=el('label','','Tarea '+(i+1)),lb=el('label','','Horas'),ia=el('input'),ib=el('input');ia.type='text';ib.type='text';ib.inputMode='decimal';ia.id='tv'+i;ib.id='tvh'+i;la.htmlFor=ia.id;lb.htmlFor=ib.id;ia.value=o.t||'';ib.value=o.h||'';
+ia.addEventListener('input',function(){o.t=ia.value;g()});ib.addEventListener('input',function(){o.h=ib.value;g();run()});a.appendChild(la);a.appendChild(ia);b.appendChild(lb);b.appendChild(ib);f.appendChild(a);f.appendChild(b);w.appendChild(f)})})();
+hooks.push(function(){var b=document.getElementById('tvRes'),nota=document.getElementById('carasNota'),c=vh(),h=0;(s.tv||[]).forEach(function(o){h+=n(o.h)||0});b.textContent='';
+if(!c){b.appendChild(el('div','sub','Primero calculá tu valor hora arriba.'));nota.textContent='';return}
+if(!h){b.appendChild(el('div','sub','Anotá las horas de cada tarea para ver cuánto le cuestan a tu empresa.'));nota.textContent='';return}
+var sem=h*c,p=el('div','pasos');
+[['Horas en tareas operativas esta semana',h.toLocaleString('es-AR')+' h'],['Por tu valor hora como CEO',ars(c)],['Lo que le costó a tu empresa esta semana',ars(sem)],['En un mes (4 semanas)',ars(sem*4)]].forEach(function(x){var d=el('div','paso');d.appendChild(el('span','',x[0]));d.appendChild(el('span','',x[1]));p.appendChild(d)});
+var t=el('div','paso total');t.appendChild(el('span','','En un año (52 semanas)'));t.appendChild(el('span','',ars(sem*52)));p.appendChild(t);b.appendChild(p);
+b.appendChild(el('p','','Es capital de trabajo que no aparece en ningún balance, porque el contador no registra el costo de oportunidad del dueño.'));
+nota.textContent='Si sistematizás esas tareas, recuperás '+h.toLocaleString('es-AR')+' horas por semana para esto.'});
+/* fichas */
+function lista(key,cont,addBtn,fields,extra){var w=document.getElementById(cont);function draw(){w.textContent='';var L=s[key]&&s[key].length?s[key]:(s[key]=[{}]);
+L.forEach(function(o,i){var b=el('div','campo');fields.forEach(function(f){var id=key+i+f[0],lb=el('label','',f[1]);if(f[2]){lb.appendChild(el('span','ayuda',f[2]))}lb.htmlFor=id;var inp=f[3]==='area'?el('textarea'):el('input');if(f[3]!=='area')inp.type='text';inp.id=id;inp.value=o[f[0]]||'';inp.addEventListener('input',function(){o[f[0]]=inp.value;g();if(inp.tagName==='TEXTAREA')grow(inp)});var d=el('div');d.style.marginTop='10px';d.appendChild(lb);d.appendChild(inp);b.appendChild(d)});
+if(extra)extra(b,o);if(L.length>1){var q=el('button','chico','Quitar');q.type='button';q.addEventListener('click',function(){L.splice(i,1);g();draw()});b.appendChild(q)}w.appendChild(b)});w.querySelectorAll('textarea').forEach(grow)}
+document.getElementById(addBtn).addEventListener('click',function(){s[key].push({});g();draw()});draw()}
+lista('fichas','fichas','addFicha',[['p','Puesto'],['m','Misión del puesto','Para qué le pagás el sueldo, en una oración.','area'],['k','Tres métricas semanales','Tres números con los que sabe el viernes si ganó o perdió la semana, sin preguntarte.','area'],['l','Límites de autoridad','Qué puede decidir solo sin golpearte la puerta.','area']]);
+var N70={
+ si:['Se delega desde el lunes','ok',['Entregale la tarea con el resultado esperado por escrito.','Medí el resultado, no el estilo: no corrijas formato ni forma si el objetivo se cumplió.','Revisá el resultado en dos semanas y después soltala.']],
+ control:['Se delega con control de resultado','medio',['Escribí qué tiene que recibir el cliente para que el resultado cumpla.','Durante dos semanas revisá solo ese resultado, nunca el estilo.','Cuando cumpla dos semanas seguidas, la soltás.']],
+ acomp:['Se delega con acompañamiento','medio',['Hacela una vez con esa persona al lado, explicando el porqué de cada paso.','La próxima la hace ella y vos solo mirás el resultado.','En 30 días volvé a medir: si llega al 70%, se delega.']],
+ capac:['Todavía no se delega: primero hay que formar o reasignar','bajo',['Escribí el paso a paso de la tarea en una lista de control.','Revisá en la Ficha de Resultado por Puesto si es la persona correcta para esa tarea.','Poné una fecha para volver a evaluarla, dentro de 60 días.']],
+ sinq:['Falta definir quién la va a hacer','no',['Elegí a una persona de tu equipo para esta tarea.','Si nadie puede hacerla, esa es una caja vacía de tu organigrama.']],
+ inc:['Completá el nivel para ver el resultado','no',[]]};
+function e70(o){if(o.c&&!o.nv){o.nv='70';o.ok=true;delete o.c}
+ if(!(o.q||'').trim())return 'sinq';if(!o.nv)return 'inc';if(o.nv==='70')return o.ok?'si':'control';if(o.nv==='50')return 'acomp';return 'capac'}
+lista('t70','t70','add70',[['t','Tarea'],['q','¿Quién de tu equipo podría hacerla?']],function(b,o){
+ var dh=el('div');dh.style.marginTop='10px';var lh=el('label','','Horas por semana que te lleva hoy'),ih=el('input');ih.type='text';ih.inputMode='decimal';ih.id='t70h'+Math.random().toString(36).slice(2,7);lh.htmlFor=ih.id;ih.value=o.h||'';ih.addEventListener('input',function(){o.h=ih.value;g();run()});dh.appendChild(lh);dh.appendChild(ih);b.appendChild(dh);
+ var dn=el('div');dn.style.marginTop='10px';var ln=el('label','','Hoy esa persona la puede hacer…'),sn=el('select');sn.id='t70n'+Math.random().toString(36).slice(2,7);ln.htmlFor=sn.id;
+ [['','Elegí una opción'],['70','Al 70% o más de como la harías vos'],['50','Entre el 50% y el 69%'],['30','Por debajo del 50%']].forEach(function(x){var op=el('option','',x[1]);op.value=x[0];sn.appendChild(op)});
+ if(o.c&&!o.nv)e70(o);sn.value=o.nv||'';dn.appendChild(ln);dn.appendChild(sn);b.appendChild(dn);
+ var l=el('label','chk');var c=el('input');c.type='checkbox';c.checked=!!o.ok;l.appendChild(c);l.appendChild(el('span','','El resultado cumple con lo que el cliente necesita.'));b.appendChild(l);
+ var st=el('span','estado'),ol=el('ol','sig');b.appendChild(st);b.appendChild(ol);
+ function upd(){var r=N70[e70(o)];st.className='estado '+r[1];st.textContent=r[0];ol.textContent='';r[2].forEach(function(t){ol.appendChild(el('li','',t))});ol.hidden=!r[2].length}
+ sn.addEventListener('change',function(){o.nv=sn.value;g();upd();run()});c.addEventListener('change',function(){o.ok=c.checked;g();upd();run()});
+ b.addEventListener('input',function(){upd();run()});upd()});
+hooks.push(function(){var r=document.getElementById('r70Res');if(!r)return;r.textContent='';var L=(s.t70||[]).filter(function(o){return (o.t||'').trim()});
+ if(!L.length){r.appendChild(el('div','sub','Anotá al menos una tarea para ver tu resultado.'));return}
+ var cnt={si:0,control:0,acomp:0,capac:0,sinq:0,inc:0},hs={si:0,control:0,acomp:0,capac:0,sinq:0,inc:0};L.forEach(function(o){var k=e70(o);cnt[k]++;hs[k]+=n(o.h)||0});
+ var ya=cnt.si+cnt.control,hy=hs.si+hs.control,c=vh();
+ r.appendChild(el('div','sub','Tu resultado'));r.appendChild(el('div','num',ya+' de '+L.length+(L.length===1?' tarea':' tareas')+(ya===1?' se delega':' se delegan')+' desde el lunes'));
+ var p=el('div','pasos');function fila(a,b,tot){var d=el('div','paso'+(tot?' total':''));d.appendChild(el('span','',a));d.appendChild(el('span','',b));p.appendChild(d)}
+ fila('Horas por semana que recuperás',hy.toLocaleString('es-AR')+' h');
+ if(c&&hy){fila('Por tu valor hora como CEO',ars(c));fila('Lo que recuperás por mes (4 semanas)',ars(hy*c*4),true)}
+ r.appendChild(p);
+ if(!c&&hy)r.appendChild(el('p','','Calculá tu valor hora en la herramienta del Bloque 2 para ver cuánto vale ese tiempo.'));
+ var pend=[];if(cnt.acomp)pend.push(cnt.acomp+' con acompañamiento ('+hs.acomp.toLocaleString('es-AR')+' h por semana), para delegar en 30 días');
+ if(cnt.capac)pend.push(cnt.capac+' que primero hay que formar o reasignar ('+hs.capac.toLocaleString('es-AR')+' h por semana)');
+ if(cnt.sinq)pend.push(cnt.sinq+' sin una persona asignada');if(cnt.inc)pend.push(cnt.inc+' sin nivel elegido');
+ if(pend.length){r.appendChild(el('p','','Lo que queda pendiente: '+pend.join('; ')+'.'))}
+ if(!ya&&!pend.length)return;
+ if(!ya)r.appendChild(el('p','','Ninguna tarea se delega todavía. Empezá por la que más horas te lleva y seguí los pasos que aparecen debajo de ella.'))});
+/* embudo */
+hooks.push(function(){var a=n(s.em1),b=n(s.em2),c=n(s.em3),d=n(s.em4),t=n(s.emT),r=document.getElementById('emRes');r.textContent='';
+if(a==null){r.appendChild(el('div','sub','Cargá los números de la semana para ver dónde se te pierden las ventas.'));return}
+r.appendChild(el('div','sub','De cada 100 que preguntaron'));var p=el('p');p.textContent='Cotizaste a tiempo: '+pct(b||0,a)+'. Les hiciste seguimiento: '+pct(c||0,a)+'. Cerraron: '+pct(d||0,a)+'.';r.appendChild(p);
+if(d!=null&&t!=null){r.appendChild(el('div','num',ars(d*t)));r.appendChild(el('div','sub','Facturación de la semana: cierres por ticket promedio.'))}});
+/* flujo */
+var FR=[['g','Entradas'],['in1','Cobros de clientes'],['in2','Otras entradas'],['g','Salidas comprometidas'],['out1','Sueldos'],['out2','Impuestos'],['out3','Alquileres'],['out4','Proveedores'],['out5','Otras salidas']];
+(function(){var t=document.getElementById('flujo'),h=el('thead'),tr=el('tr');tr.appendChild(el('th','',''));for(var w=1;w<=13;w++)tr.appendChild(el('th','','Sem '+w));h.appendChild(tr);t.appendChild(h);var tb=el('tbody');s.flujo=s.flujo||{};
+FR.forEach(function(r){var row=el('tr');if(r[0]==='g'){row.className='grupo';var td=el('td','',r[1]);row.appendChild(td);for(var w=1;w<=13;w++)row.appendChild(el('td'));tb.appendChild(row);return}
+row.appendChild(el('td','',r[1]));for(var w=1;w<=13;w++){var td=el('td'),i=el('input');i.type='text';i.inputMode='numeric';var key=r[0]+'_'+w;i.id='f_'+key;i.setAttribute('aria-label',r[1]+', semana '+w);i.value=s.flujo[key]||'';(function(key,i){i.addEventListener('input',function(){s.flujo[key]=i.value;g();run()})})(key,i);td.appendChild(i);row.appendChild(td)}tb.appendChild(row)});
+['Neto de la semana','Saldo de caja'].forEach(function(lbl,ix){var row=el('tr','calc');row.appendChild(el('td','',lbl));for(var w=1;w<=13;w++){var td=el('td');td.id=(ix?'sal_':'net_')+w;row.appendChild(td)}tb.appendChild(row)});t.appendChild(tb)})();
+hooks.push(function(){var saldo=n(s.fIni)||0,f=s.flujo||{};for(var w=1;w<=13;w++){var ent=0,sal=0;FR.forEach(function(r){var v=n(f[r[0]+'_'+w])||0;if(r[0].indexOf('in')===0)ent+=v;else if(r[0].indexOf('out')===0)sal+=v});var net=ent-sal;saldo+=net;
+var a=document.getElementById('net_'+w),b=document.getElementById('sal_'+w);a.textContent=Math.round(net).toLocaleString('es-AR');b.textContent=Math.round(saldo).toLocaleString('es-AR');a.className=net<0?'neg':'';b.className=saldo<0?'neg':''}});
+/* organigrama */
+var CAJ=[['dg','Dirección General (CEO)'],['ta','Talento'],['mk','Marketing y Ventas'],['pr','Producto y Experiencia'],['fi','Finanzas y Administración'],['ex','Expansión y Operaciones']];
+(function(){var o=document.getElementById('org');s.org=s.org||{};var top=el('div'),fila=el('div','fila');o.appendChild(top);o.appendChild(fila);
+CAJ.forEach(function(c,i){var b=el('div','caja'+(i===0?' dg':''));b.id='caja_'+c[0];b.appendChild(el('b','',c[1]));var l=el('label'),x=el('input');x.type='checkbox';x.id='mia_'+c[0];x.checked=!!s.org[c[0]];x.addEventListener('change',function(){s.org[c[0]]=x.checked;g();run()});l.appendChild(x);l.appendChild(el('span','','Depende de mí'));b.appendChild(l);
+if(i>0){var l2=el('label'),r=el('input');r.type='radio';r.name='circulo';r.id='circ_'+c[0];r.checked=s.orgSel===c[0];r.addEventListener('change',function(){s.orgSel=c[0];g();run()});l2.appendChild(r);l2.appendChild(el('span','','Mi próximo reemplazo'));b.appendChild(l2)}
+(i===0?top:fila).appendChild(b)})})();
+hooks.push(function(){var c=0,abajo=0;CAJ.forEach(function(x){var b=document.getElementById('caja_'+x[0]);var m=!!s.org[x[0]];if(m){c++;if(x[0]!=='dg')abajo++}b.className='caja'+(x[0]==='dg'?' dg':'')+(m?' mia':'')+(s.orgSel===x[0]?' circ':'')});
+var r=document.getElementById('orgRes');r.textContent='';r.appendChild(el('div','sub','Tu foto de hoy'));r.appendChild(el('div','num',c+' de '+CAJ.length+' cajas dependen de vos'));
+var sel=CAJ.filter(function(x){return x[0]===s.orgSel})[0];
+if(!sel){r.appendChild(el('p','','Elegí la caja que más energía te drena: esa es tu próximo reemplazo en 90 días.'));return}
+var p=el('div','pasos');function fila(a,b,tot){var d=el('div','paso'+(tot?' total':''));d.appendChild(el('span','',a));d.appendChild(el('span','',b));p.appendChild(d)}
+fila('Caja que soltás',sel[1]);fila('Quién la ocupa',s.orgQuien||'A definir');fila('Fecha límite',s.orgFecha?s.orgFecha.split('-').reverse().join('/'):'A definir');
+var after=Math.max(c-(s.org[sel[0]]?1:0),0);fila('Cajas que van a depender de vos después',after+' de '+CAJ.length);
+var h=n(s.orgHoras),rt=n(s.retiro);
+if(h){fila('Horas que recuperás por semana',h.toLocaleString('es-AR')+' h');if(rt){var ceo=rt/160*4;fila('Valor de esas horas por mes, a tu valor hora como CEO',ars(h*4*ceo));fila('En un año',ars(h*52*ceo),true)}}
+r.appendChild(p);
+if(h&&!rt)r.appendChild(el('p','','Completá tu valor hora en la primera herramienta para ver cuánto valen esas horas.'));
+var resto=Math.max(abajo-(s.org[sel[0]]&&sel[0]!=='dg'?1:0),0);
+if(abajo){var meses=abajo*3,f=new Date();f.setMonth(f.getMonth()+meses);var mn=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+r.appendChild(el('p','','Al ritmo de una caja por trimestre, en '+meses+' meses ('+mn[f.getMonth()]+' de '+f.getFullYear()+') solo te queda Dirección General.'+(resto?' Después de esta, te quedan '+resto+(resto===1?' caja':' cajas')+' por soltar.':'')))}
+});
+/* meta */
+hooks.push(function(){var r=document.getElementById('metaRes'),f=n(s.eFact),m=n(s.mFact),o=(s.mObj||'').trim();r.textContent='';
+if(!o&&!f&&!m){r.appendChild(el('div','sub','Todavía no escribiste tu objetivo. Hacelo arriba, en una frase.'));return}
+r.appendChild(el('div','sub','Tu objetivo'));
+if(o){var po=el('p','',o);po.style.fontSize='20px';po.style.lineHeight='1.45';r.appendChild(po)}
+else{r.appendChild(el('p','','Todavía no lo escribiste en una frase (más allá de la plata). Subí y completalo.'))}
+if(f&&m){var cre=Math.round((m/f-1)*100);var txt='En números: pasar de facturar '+ars(f)+' a '+ars(m)+' ('+(cre>=0?'+':'')+cre+'%)'+(s.mMarg?', ganando un '+s.mMarg+'% por cada $100':'')+(s.mHoras?', con '+s.mHoras+' horas semanales en la operación':'')+(s.mFecha?', para el '+s.mFecha.split('-').reverse().join('/'):'')+'.';r.appendChild(el('p','nota',txt))}
+else if(f||m){r.appendChild(el('p','nota','Completá facturación de hoy y meta para ver el número.'))}
+});
+/* rocas */
+hooks.push(function(){var r=document.getElementById('rocasRes');if(!r)return;r.textContent='';
+var rs=[s.r1,s.r2,s.r3].map(function(x){return (x||'').trim()}).filter(function(x){return x});
+var o=(s.mObj||'').trim();
+if(!rs.length){r.appendChild(el('div','sub','Cuando escribas tus Rocas, acá vas a ver si alcanzan para sostener tu objetivo.'));return}
+r.appendChild(el('div','sub',rs.length<3?'Vas '+rs.length+' de 3':'Tus 3 prioridades del trimestre'));
+var txt=o?('Esto es lo que sostiene "'+o+'": '+rs.join('; ')+'.'):('Tus prioridades del trimestre: '+rs.join('; ')+'.');
+r.appendChild(el('p','',txt));
+if(rs.length<3)r.appendChild(el('p','nota','Te falta'+(3-rs.length>1?'n':'')+' '+(3-rs.length)+' roca'+(3-rs.length>1?'s':'')+'. No subas de tres: lo que no entra acá, espera al trimestre que viene.'));
+else r.appendChild(el('p','nota','Tres. Ni una más: lo que no entró acá, espera al trimestre que viene.'))
+});
+/* 3E */
+hooks.push(function(){document.getElementById('e3set').disabled=!s.e2ok});
+/* bloque blindado */
+hooks.push(function(){var t=document.getElementById('mBlqTxt');if(!t)return;var d=s.mDia,hi=s.mHoraIni,hf=s.mHoraFin;
+if(d&&hi&&hf){t.textContent='Ya bloqueé en mi agenda los '+d+' de '+hi+' a '+hf+', sin celular operativo y fuera de la oficina.'}
+else{t.textContent='Ya lo bloqueé en mi agenda, sin celular operativo y fuera de la oficina.'}});
+(function(){var sel=document.getElementById('mActSel'),list=document.getElementById('mActLista');if(!sel)return;
+s.mAct=s.mAct||[];
+function draw(){list.textContent='';s.mAct.forEach(function(txt,i){var row=el('div','campo'),wrap=el('div');wrap.style.display='flex';wrap.style.alignItems='center';wrap.style.justifyContent='space-between';wrap.style.gap='12px';row.style.marginTop='8px';var p=el('span','',txt);p.style.fontWeight='500';var btn=el('button','chico','Quitar');btn.type='button';btn.style.marginTop='0';btn.addEventListener('click',function(){s.mAct.splice(i,1);g();draw()});wrap.appendChild(p);wrap.appendChild(btn);row.appendChild(wrap);list.appendChild(row)})}
+sel.addEventListener('change',function(){if(sel.value&&s.mAct.indexOf(sel.value)<0){s.mAct.push(sel.value);g()}sel.value='';draw()});
+draw()})();
+/* estandares */
+(function(){var w=document.getElementById('estandares');
+[1,2,3].forEach(function(i){var b=el('div','campo'),l=el('label','','Estándar '+i);l.htmlFor='st'+i;var t=el('textarea');t.id='st'+i;t.setAttribute('data-k','st'+i);var st=el('span','estado');st.id='stq'+i;b.appendChild(l);b.appendChild(t);b.appendChild(st);w.appendChild(b)})})();
+hooks.push(function(){[1,2,3].forEach(function(i){var v=s['st'+i]||'',e=document.getElementById('stq'+i);if(!v.trim()){e.className='';e.textContent='';return}var ok=/\d|\b(uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|veinte|treinta|noventa|cien)\b/i.test(v);e.className='estado '+(ok?'ok':'no');e.textContent=ok?'Tiene un número':'Le falta un número que se pueda medir'})});
+hooks.push(function(){var r=document.getElementById('stRes');r.textContent='';
+var L=[1,2,3].map(function(i){var v=(s['st'+i]||'').trim().replace(/^["“”']+|["“”'.;\s]+$/g,'');if(v.length>1&&v[1]===v[1].toLowerCase())v=v[0].toLowerCase()+v.slice(1);return v}).filter(function(v){return v});
+if(!L.length){r.appendChild(el('div','sub','Cuando escribas tus estándares, acá vas a ver cómo se leen juntos.'));return}
+var t='En mi empresa, '+(L.length===1?L[0]:L.slice(0,-1).join('; ')+'; y '+L[L.length-1])+'. Lo cumplimos aunque llueva, truene o sea viernes a última hora.';
+r.appendChild(el('div','sub','Tus estándares no negociables'));var p=el('p','',t);p.style.fontSize='19px';p.style.lineHeight='1.5';r.appendChild(p)});
+hooks.push(function(){var b=document.getElementById('roiRes'),r=n(s.retiro),h=0;(s.tv||[]).forEach(function(o){h+=n(o.h)||0});b.textContent='';
+if(!r||!h){b.appendChild(el('div','sub','Completá tu retiro y las horas de tus tareas operativas para ver el retorno.'));return}
+var base=r/160,ceo=base*4,mes=h*4,p=el('div','pasos');
+b.appendChild(el('div','sub','Resumen del retorno'));
+[['Horas que recuperás por mes',mes.toLocaleString('es-AR')+' h'],['Lo que cuestan esas horas, a tu costo base',ars(mes*base)],['Lo que tienen que generar, a tu valor hora como CEO',ars(mes*ceo)],['Valor adicional para tu empresa por mes',ars(mes*(ceo-base))]].forEach(function(x){var d=el('div','paso');d.appendChild(el('span','',x[0]));d.appendChild(el('span','',x[1]));p.appendChild(d)});
+var t=el('div','paso total');t.appendChild(el('span','','En un año'));t.appendChild(el('span','',ars(mes*12*(ceo-base))));p.appendChild(t);b.appendChild(p);
+var lst=(s.caras||'').split(/\n|,/).map(function(x){return x.trim()}).filter(function(x){return x});
+b.appendChild(el('p','','Por cada peso que vale tu tiempo, tu empresa recibe cuatro'+(lst.length?', si esas horas van a: '+lst.join(', ')+'.':'.')))});
+/* resumen: plan estrategico de salida */
+hooks.push(function(){
+var c=document.getElementById('resumenCuerpo');if(!c)return;c.textContent='';
+function cajaLabel(k){var m=CAJ.filter(function(x){return x[0]===k})[0];return m?m[1]:''}
+var lineas=['PLAN ESTRATÉGICO DE SALIDA — De emprendedor a CEO','Caro Navamuel · HR Strategy Partners',''];
+var faltan=[];
+lineas.push('UNA ESTRATEGIA RESPONDE TRES PREGUNTAS');lineas.push('1. Dónde estás');lineas.push('2. A dónde vamos');lineas.push('3. Cómo llegamos');lineas.push('');
+function bloque(tit,href,nodes,ok,txt){
+var w=el('div','item');w.appendChild(el('h3','',tit));
+if(!ok){w.appendChild(el('p','nota','Todavía no completaste esta herramienta.'));faltan.push([tit,href]);c.appendChild(w);return}
+nodes.forEach(function(x){w.appendChild(x)});c.appendChild(w);
+lineas.push(tit.toUpperCase());txt.forEach(function(t){lineas.push('- '+t)});lineas.push('')}
+var ef=n(s.eFact),em=s.eMarg,ec=n(s.eCli),efr=s.eFreno;
+var dOk=!!(ef||em||ec||efr),dNodes=[],dTxt=[];
+if(dOk){
+var partes=[];
+if(ef)partes.push('facturás '+ars(ef)+' en promedio');
+if(em)partes.push('te queda limpio un '+em+'%');
+if(ec)partes.push('tenés '+ec+' clientes activos');
+var frase='Hoy '+(partes.length?partes.join(', ')+'.':'')+(efr?' Lo que te frena: '+efr+'.':'');
+dNodes.push(el('p','',frase.trim()));dTxt.push(frase.trim());
+}
+bloque('1 · Dónde estás','mapa',dNodes,dOk,dTxt);
+var mf=n(s.mFact),mo=(s.mObj||'').trim();
+var aOk=!!(mo||mf),aNodes=[],aTxt=[];
+if(aOk){
+if(mo){aNodes.push(el('div','regla','"'+mo+'"'));aTxt.push('Objetivo: '+mo)}
+if(ef&&mf){var cre=Math.round((mf/ef-1)*100),fr=s.mFecha?s.mFecha.split('-').reverse().join('/'):'sin fecha';aNodes.push(el('p','','En números, eso significa pasar de '+ars(ef)+' a '+ars(mf)+' ('+(cre>=0?'+':'')+cre+'%), para el '+fr+'.'));aTxt.push('En números: de '+ars(ef)+' a '+ars(mf)+' ('+(cre>=0?'+':'')+cre+'%) para el '+fr)}
+else if(mf){aNodes.push(el('p','','En números: facturación objetivo de '+ars(mf)+'.'));aTxt.push('Facturación objetivo: '+ars(mf))}
+if(!mo){aNodes.push(el('p','nota','Todavía no escribiste tu objetivo en una frase (más allá de la plata).'));faltan.push(['Tu objetivo en una frase','mapa'])}
+}
+bloque('2 · A dónde vamos','mapa',aNodes,aOk,aTxt);
+var comoNodes=[],comoTxt=[],comoOk=false;
+function sub(tit,href,ok,nodes,txt){
+var sw=el('div','item');sw.appendChild(el('h3','',tit));
+if(!ok){sw.appendChild(el('p','nota','Todavía no completaste esta parte.'));faltan.push([tit,href]);comoNodes.push(sw);return}
+comoOk=true;nodes.forEach(function(x){sw.appendChild(x)});comoNodes.push(sw);comoTxt.push(tit.toUpperCase());comoTxt=comoTxt.concat(txt);comoTxt.push('')}
+var rocas=[s.r1,s.r2,s.r3].filter(function(x){return (x||'').trim()});
+var rNodes=[],rTxt=[];
+if(rocas.length){var olr=el('ol','sig');rocas.forEach(function(r){olr.appendChild(el('li','',r))});rNodes.push(olr);rocas.forEach(function(r,i){rTxt.push('Roca '+(i+1)+': '+r)})}
+sub('Para llegar ahí, primero las prioridades: tus 3 Rocas de este trimestre','mapa',rocas.length>0,rNodes,rTxt);
+var fichasDef=(s.fichas||[]).filter(function(o){return (o.p||'').trim()}),selK=s.orgSel,selLbl=cajaLabel(selK);
+var eNodes=[],eTxt=[];
+if(fichasDef.length){eNodes.push(el('p','','Puestos con resultado definido:'));var olf=el('ol','sig');fichasDef.forEach(function(o){olf.appendChild(el('li','',o.p+(o.m?' — '+o.m:'')))});eNodes.push(olf);fichasDef.forEach(function(o){eTxt.push('Puesto: '+o.p+(o.m?' — '+o.m:''))})}
+if(selK){eNodes.push(el('p','','Próxima caja que soltás (90 días): '+selLbl+' → '+(s.orgQuien||'a definir')+(s.orgFecha?', antes del '+s.orgFecha.split('-').reverse().join('/'):'')));eTxt.push('Próxima caja: '+selLbl+' → '+(s.orgQuien||'a definir')+(s.orgFecha?' antes del '+s.orgFecha.split('-').reverse().join('/'):''))}
+sub('Para sostenerlas, la estructura: quién ocupa cada parte','ficha',fichasDef.length>0||!!selK,eNodes,eTxt);
+var t70L=(s.t70||[]).filter(function(o){return (o.t||'').trim()}),delega=t70L.filter(function(o){var k=e70(o);return k==='si'||k==='control'});
+var dgNodes=delega.length?[(function(){var ol7=el('ol','sig');delega.forEach(function(o){ol7.appendChild(el('li','',o.t+(o.q?' → '+o.q:'')))});return ol7})()]:[el('p','','Ninguna tarea está lista para delegar todavía.')];
+sub('Lo que soltás desde el lunes para poder ejecutar','regla70',t70L.length>0,dgNodes,delega.map(function(o){return o.t+(o.q?' → '+o.q:'')}));
+var semOk=false,semNodes=[],semTxt=[];
+[['Verde',s.sV],['Amarilla',s.sA],['Roja',s.sR]].forEach(function(x){if((x[1]||'').trim()){semNodes.push(el('p','',x[0]+': '+x[1]));semTxt.push('Luz '+x[0]+': '+x[1]);semOk=true}});
+var stL=[1,2,3].map(function(i){return (s['st'+i]||'').trim()}).filter(function(x){return x});
+var ctNodes=semNodes.slice(),ctTxt=semTxt.slice();
+if(stL.length){ctNodes.push(el('p','','Estándares no negociables:'));var ols=el('ol','sig');stL.forEach(function(x){ols.appendChild(el('li','',x))});ctNodes.push(ols);stL.forEach(function(x){ctTxt.push('Estándar: '+x)})}
+sub('Cómo controlás el camino sin estar encima de todo','semaforo',semOk||stL.length>0,ctNodes,ctTxt);
+var mTiene=s.mDia&&s.mHoraIni&&s.mHoraFin,mFrase=mTiene?(s.mDia+' de '+s.mHoraIni+' a '+s.mHoraFin):null;
+var expNodes=[el('p','',s.mBlq&&mFrase?('Bloque blindado los '+mFrase+', ya bloqueado en la agenda.'):mFrase?('Bloque blindado elegido: los '+mFrase+'. Todavía falta bloquearlo en la agenda.'):'Todavía no elegiste el día y el horario de tu Bloque Blindado.')],expTxt=[mFrase?('Bloque Blindado: los '+mFrase+(s.mBlq?' (bloqueado)':' (sin bloquear)')):'Bloque Blindado: sin definir'];
+if((s.mAct||[]).length){expNodes.push(el('p','','Para: '+s.mAct.join('; ')+'.'));expTxt.push('Para: '+s.mAct.join('; '))}
+if((s.mProy||'').trim()){expNodes.push(el('p','',s.mProy));expTxt.push('Otras: '+s.mProy)}
+sub('Y en paralelo, lo que construís además','miercoles',true,expNodes,expTxt);
+bloque('3 · Cómo llegamos','mapa',comoNodes,comoOk,[]);
+comoTxt.forEach(function(t){lineas.push(t?('- '+t):'')});
+if(faltan.length){var gw=el('div','regla');gw.appendChild(el('p','','Antes de compartir esto con tu equipo, completá:'));var gol=el('ol','sig');faltan.forEach(function(x){var li=el('li'),a=el('a','',x[0]);a.href='#'+x[1];a.style.color='inherit';li.appendChild(a);gol.appendChild(li)});gw.appendChild(gol);c.insertBefore(gw,c.firstChild)}
+var txt=document.getElementById('resumenTexto');if(txt)txt.value=lineas.join('\n');
+});
+document.getElementById('btnCopiar')&&document.getElementById('btnCopiar').addEventListener('click',function(){
+var b=this,txt=document.getElementById('resumenTexto'),wrap=document.getElementById('resumenTextoWrap');if(!txt)return;wrap.hidden=false;txt.focus();txt.select();
+function done(){var o=b.textContent;b.textContent='Copiado ✓';setTimeout(function(){b.textContent=o},2200)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt.value).then(done).catch(done)}else{try{document.execCommand('copy')}catch(e){}done()}
+});
+document.querySelectorAll('[data-k]').forEach(bind);
+var PL={valor:['retiro','tv','caras'],ficha:['fichas'],embudo:['em1','em2','em3','em4','emT','emSem'],flujo:['fSep','fSueldo','fIni','flujo'],miercoles:['mBlq','mProy','mDia','mHoraIni','mHoraFin','mAct'],organigrama:['org','orgSel','orgQuien','orgFecha','orgHoras'],regla70:['t70'],semaforo:['sV','sA','sR'],mapa:['eFact','eMarg','eCli','eFreno','mFact','mMarg','mHoras','mFecha','mObj','r1','r2','r3'],filtro:['eProc','e1','e2','e2f','e2ok','e3'],estandares:['st1','st2','st3']};
+var TIT={};document.querySelectorAll('#v-inicio .card').forEach(function(a){TIT[a.getAttribute('href').slice(1)]=a.querySelector('h3').textContent});
+document.querySelectorAll('[data-nav]').forEach(function(nv){var i=V.indexOf(nv.getAttribute('data-nav'));function lk(j,txt){var a=el('a');a.href='#'+V[j];a.appendChild(el('span','',txt));a.appendChild(document.createTextNode(j===0?'Todas las herramientas':TIT[V[j]]));return a}
+nv.appendChild(i>1?lk(i-1,'Anterior'):lk(0,'Volver'));if(i<V.length-1){var nx=lk(i+1,'Siguiente');nx.style.textAlign='right';nv.appendChild(nx)}});
+document.querySelectorAll('[data-limpiar]').forEach(function(b){var o=b.textContent,arm=false,t;b.addEventListener('click',function(){if(!arm){arm=true;b.textContent='Confirmar: borrar esta sección';t=setTimeout(function(){arm=false;b.textContent=o},4000);return}clearTimeout(t);PL[b.getAttribute('data-limpiar')].forEach(function(k){delete s[k]});g();location.reload()})});
+document.querySelectorAll('[data-pdf]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('textarea').forEach(grow);window.print()})});
+function ir(){var h=(location.hash||'#inicio').slice(1);if(V.indexOf(h)<0)h='inicio';V.forEach(function(v){document.getElementById('v-'+v).hidden=v!==h});document.querySelectorAll('textarea').forEach(grow);window.scrollTo(0,0)}
+addEventListener('hashchange',ir);run();ir();
+})();
+</script>
+
+
+</body></html>
