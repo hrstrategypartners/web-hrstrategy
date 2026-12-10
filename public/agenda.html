@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agendá y evaluamos tu caso | HR Strategy Partners</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobria, institucional (HRSP, "nosotros"), sin vender: agenda y claridad de inversión.
+   IDEA: la agenda de reservas de una consultora; una tarjeta en dos columnas, como un turnero profesional.
+   PICTURE: el calendario mismo, con días disponibles marcados y horarios como botones grandes.
+   COLOUR and TYPE: paleta HRSP (azul, violeta, magenta sobre blanco), Cormorant Garamond + Outfit; isotipo oficial. Sin verde.
+   LAYOUT: tarjeta: izquierda datos de la llamada e inversión; derecha paso activo (fecha, datos, confirmación); debajo la vista interna. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F8F7FC,#0F1224);--panel:light-dark(#FFFFFF,#171B33);--ink:light-dark(#14192E,#ECEAF6);--muted:light-dark(#5F6580,#A9ADC6);
+--line:light-dark(#E6E3F0,#2C3150);--blue:light-dark(#1B4E9F,#7FA6EA);--vio:light-dark(#7B5CC4,#A890EA);--mag:light-dark(#C84FAE,#E77CCB);
+--soft:light-dark(#F1EEFA,#21254A);--bad:light-dark(#B4234F,#F0779A);
+--grad:linear-gradient(135deg,#1B4E9F 0%,#7B5CC4 55%,#C84FAE 100%)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,44px);line-height:1.05}
+h2{font-size:26px;line-height:1.15}
+h3{font-size:16px;margin:0;font-weight:600}
+p{margin:0}
+.band{padding:clamp(20px,4vw,56px) max(4vw,14px)}
+.wrap{max-width:1120px;margin:0 auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:0 16px 40px rgba(27,34,80,.08);overflow:hidden;position:relative}
+.card.top:before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--grad)}
+.book{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr)}
+.info{padding:clamp(22px,3vw,36px);border-right:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:700}
+.brand img{width:40px;height:40px;background:#fff;border-radius:50%}
+.tag{font-size:14px;color:var(--vio);font-weight:600;margin:22px 0 8px}
+.lead{color:var(--muted);margin-top:12px}
+.steps{margin:20px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:10px;align-items:center;padding:6px 0;color:var(--muted)}
+.steps li:before{content:counter(s);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-size:13px;font-weight:600;flex:none}
+.steps li.on{color:var(--ink);font-weight:600}.steps li.on:before{background:var(--vio);border-color:var(--vio);color:#fff}
+.steps li.ok:before{content:"✓";background:var(--soft);color:var(--vio)}
+.inv2{border:0;padding:0;margin:22px 0 0}.inv2 legend{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:700;padding:0}
+.invlead{color:var(--muted);font-size:15px;margin-top:6px}
+.fc{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;margin-top:12px}
+.fc .who{font-size:14px;color:var(--muted);margin-top:4px}
+.fc ul{margin:10px 0 0;padding-left:18px;font-size:14px}.fc li{margin:3px 0}
+.price{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}.fc ul{margin-bottom:12px}
+.price b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.price span{display:block;font-size:14px;color:var(--muted)}
+.invfoot{font-size:14px;color:var(--muted);margin-top:12px}
+.pane{padding:clamp(22px,3vw,36px)}
+.view{display:none}.view.on{display:block}
+.cal{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:24px;margin-top:16px}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.mhead b{font-size:17px;text-transform:capitalize}
+.nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:18px;cursor:pointer}
+.nav:disabled{opacity:.3;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.dow{font-size:13px;color:var(--muted);padding:4px 0}
+.day{aspect-ratio:1;max-height:48px;border-radius:12px;border:1px solid transparent;background:none;color:var(--muted);font:500 15px Outfit,sans-serif;opacity:.45}
+.day.av{opacity:1;color:var(--ink);border-color:var(--line);cursor:pointer;background:var(--panel)}
+.day.av:hover{border-color:var(--vio)}
+.day.sel{background:var(--vio);border-color:var(--vio);color:#fff}
+.times{display:flex;flex-direction:column;gap:10px}
+.times .h{font-size:14px;color:var(--muted)}
+.slot{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 16px Outfit,sans-serif;cursor:pointer}
+.slot:hover{border-color:var(--vio)}.slot.sel{background:var(--vio);color:#fff;border-color:var(--vio)}
+.tz{margin-top:20px;font-size:14px;color:var(--muted)}.tz b{color:var(--ink);font-weight:500}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--vio) 45%,transparent);outline-offset:2px}
+.btn{display:inline-flex;justify-content:center;align-items:center;min-height:50px;padding:12px 22px;border:0;border-radius:14px;background:var(--grad);color:#fff;font:600 16px Outfit,sans-serif;cursor:pointer;text-decoration:none;margin-top:22px}
+.btn:disabled{opacity:.4;cursor:default}
+.link{background:none;border:0;color:var(--vio);font:500 15px Outfit,sans-serif;cursor:pointer;padding:8px 0}
+.pick{padding:12px 14px;border-radius:12px;background:var(--soft);font-weight:500;margin:12px 0 4px}
+label,.lg{display:block;font-weight:600;font-size:14px;margin-top:16px}
+input,select{display:block;width:100%;margin-top:6px;font:16px Outfit,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-height:46px}
+.opt{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.opt input{width:auto;min-height:0;margin:3px 0 0}
+.err{color:var(--bad);font-size:14px;margin-top:4px;min-height:0}
+.done p{margin-top:12px}
+.warn{margin-top:10px;font-size:14px;color:var(--bad)}
+.intern{margin-top:24px;padding:clamp(20px,3vw,32px)}
+.intern .note{font-size:14px;color:var(--muted);margin-top:4px}
+.ficha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.ficha div{border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
+.ficha span{display:block;font-size:13px;color:var(--muted)}
+.ficha .wide{grid-column:1/-1}
+.route{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:600;font-size:14px;color:#fff}
+.r-m{background:var(--vio)}.r-h{background:var(--blue)}
+.empty{color:var(--muted);margin-top:12px}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.cfg{font-size:14px;color:var(--muted);margin-top:14px}
+@media(max-width:860px){.book{grid-template-columns:minmax(0,1fr)}.info{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:560px){.cal{grid-template-columns:minmax(0,1fr)}.times{flex-direction:row;flex-wrap:wrap}.times .h{width:100%}.slot{flex:1 1 90px}.ficha{grid-template-columns:minmax(0,1fr)}
+.band{padding:10px}.card{border-radius:16px}.info,.pane{padding:18px}.brand{font-size:17px}.brand img{width:32px;height:32px}.tag{margin-top:14px}h1{font-size:28px}h2{font-size:22px}.lead{font-size:15px}.steps{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-top:12px}.btn{width:100%}.grid{gap:4px}.day{max-height:none;font-size:14px}.opt{font-size:14px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted);font-size:13px}}
+</style>
+</head>
+<body>
+<div class="band">
+<div class="wrap">
+ <div class="card top book">
+  <aside class="info">
+   <div class="brand"><img src="data:image/png;base64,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" alt="HR Strategy Partners">HR Strategy Partners</div>
+   <p class="tag">Llamada de evaluación · 30 minutos</p>
+   <h1>Agendá y evaluamos tu caso</h1>
+   <p class="lead">30 minutos por videollamada con el equipo de HR Strategy Partners. Vemos dónde está tu empresa hoy y cuál es el próximo paso que te conviene.</p>
+   <ol class="steps" id="steps"><li>Elegí un día</li><li>Elegí tu horario</li><li>Completá tus datos y confirmá</li></ol>
+  </aside>
+
+  <section class="pane">
+   <div class="view on" id="v1">
+    <h2>Seleccioná la fecha y hora</h2>
+    <div class="cal">
+     <div>
+      <div class="mhead"><button class="nav" id="prev" aria-label="Mes anterior">‹</button><b id="mlabel"></b><button class="nav" id="next" aria-label="Mes siguiente">›</button></div>
+      <div class="grid" id="grid"></div>
+     </div>
+     <div class="times" id="times"><span class="h">Elegí un día para ver los horarios.</span></div>
+    </div>
+    <p class="tz">Zona horaria: <b>GMT-03:00 America/Buenos_Aires</b></p>
+    <button class="btn" id="go2" disabled>Continuar</button>
+   </div>
+
+   <div class="view" id="v2">
+    <button class="link" id="back">‹ Cambiar fecha u horario</button>
+    <h2>Completá tus datos</h2>
+    <p class="pick" id="pick"></p>
+    <form id="f" novalidate>
+     <label for="nombre">Nombre y apellido</label>
+     <input id="nombre" autocomplete="name">
+     <p class="err" id="e-nombre"></p>
+     <label for="wa">WhatsApp</label>
+     <input id="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="387 555 1234">
+     <p class="err" id="e-wa"></p>
+     <label for="emp">Cantidad de personas que trabajan en tu empresa</label>
+     <input id="emp" type="number" inputmode="numeric" min="0" step="1">
+     <p class="err" id="e-emp"></p>
+     <span class="lg" id="lb-bus">¿Qué estás buscando?</span>
+     <div role="radiogroup" aria-labelledby="lb-bus">
+      <label class="opt"><input type="radio" name="bus" value="ceo">Dejar de ser el motor de mi negocio y dirigirlo como CEO</label>
+      <label class="opt"><input type="radio" name="bus" value="est">Ordenar la estructura de mi empresa: roles, procesos y equipo</label>
+     </div>
+     <p class="err" id="e-bus"></p>
+     <p class="invlead" style="margin-top:20px">Para acceder a alguno de nuestros programas que van a potenciar tu negocio, se requiere una inversión de entre USD 1.000 y USD 3.500.</p>
+     <span class="lg" id="lb-inv">¿Estás en posición de invertir? *</span>
+     <div role="radiogroup" aria-labelledby="lb-inv" id="cuando">
+      <label class="opt"><input type="radio" name="inv" value="Sí puedo invertir">Sí puedo invertir</label>
+      <label class="opt"><input type="radio" name="inv" value="Sí, si puedo hacerlo en cuotas">Sí, si puedo hacerlo en cuotas</label>
+      <label class="opt"><input type="radio" name="inv" value="No, hoy no estoy para invertir">No, hoy no estoy para invertir</label>
+     </div>
+     <p class="err" id="e-cuando"></p>
+     <button class="btn" type="submit">Confirmar llamada</button>
+    </form>
+   </div>
+
+   <div class="view done" id="v3" aria-live="polite">
+    <h2 id="d-t">Listo</h2>
+    <p id="d-p"></p>
+    <p id="d-p2"></p>
+    <a class="btn" id="d-btn" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+    <p class="warn" id="d-warn" hidden>Falta configurar el número de WhatsApp.</p>
+   </div>
+  </section>
+ </div>
+
+</div>
+</div>
+
+<script>
+{
+/* ===== CAMPOS EDITABLES ===== */
+const CONFIG={
+ whatsapp:"5493872289285",            // WhatsApp de HRSP que recibe las reservas
+ dias:[1,2,3,4,5],                    // días con llamadas: 1 lunes … 5 viernes
+ horarios:["10:00","13:00","19:00"],  // supuesto: ajustar a la agenda de la asistente
+ feriados:["2026-12-25","2027-01-01"],
+ mesesVisibles:3,
+ cortePersonas:9
+};
+
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const DIA=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const fmt=d=>DIA[d.getDay()]+" "+d.getDate()+" de "+MES[d.getMonth()];
+
+
+const today=new Date();today.setHours(0,0,0,0);
+const first=new Date(today.getFullYear(),today.getMonth(),1);
+let off=0,selDay=null,selTime=null;
+const avail=d=>d>today&&CONFIG.dias.includes(d.getDay())&&!CONFIG.feriados.includes(iso(d));
+
+function steps(n){[...$("steps").children].forEach((li,i)=>{li.className=i<n?"ok":i===n?"on":""})}
+function render(){
+ const m=new Date(first.getFullYear(),first.getMonth()+off,1);
+ $("mlabel").textContent=MES[m.getMonth()]+" "+m.getFullYear();
+ $("prev").disabled=off===0;$("next").disabled=off>=CONFIG.mesesVisibles-1;
+ const g=$("grid");g.innerHTML="";
+ ["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"].forEach(t=>{const s=document.createElement("span");s.className="dow";s.textContent=t;g.append(s)});
+ const lead=(m.getDay()+6)%7;for(let i=0;i<lead;i++)g.append(document.createElement("span"));
+ const n=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
+ for(let i=1;i<=n;i++){
+  const d=new Date(m.getFullYear(),m.getMonth(),i),b=document.createElement("button");
+  b.className="day";b.textContent=i;b.type="button";
+  if(avail(d)){b.classList.add("av");b.setAttribute("aria-label",fmt(d));if(selDay&&iso(d)===iso(selDay))b.classList.add("sel");b.onclick=()=>{selDay=d;selTime=null;render();times()}}
+  else b.disabled=true;
+  g.append(b);
+ }
+}
+function times(){
+ const t=$("times");t.innerHTML="";
+ const h=document.createElement("span");h.className="h";h.textContent=selDay?fmt(selDay):"Elegí un día para ver los horarios.";t.append(h);
+ if(selDay)CONFIG.horarios.forEach(x=>{const b=document.createElement("button");b.type="button";b.className="slot"+(x===selTime?" sel":"");b.textContent=x;b.onclick=()=>{selTime=x;times()};t.append(b)});
+ $("go2").disabled=!(selDay&&selTime);steps(selDay?(selTime?2:1):0);
+}
+$("prev").onclick=()=>{off--;render()};$("next").onclick=()=>{off++;render()};
+const show=v=>{["v1","v2","v3"].forEach(id=>$(id).classList.toggle("on",id===v))};
+$("go2").onclick=()=>{$("pick").textContent="Llamada de 30 minutos · "+fmt(selDay)+" · "+selTime+" h (Buenos Aires)";show("v2");steps(2);$("nombre").focus()};
+$("back").onclick=()=>{show("v1");times()};
+
+const fields=[
+ ["nombre",()=>$("nombre").value.trim().length>=3||"Escribí tu nombre y apellido."],
+ ["wa",()=>$("wa").value.replace(/\D/g,"").length>=10||"Escribí tu WhatsApp con código de área, sin 0 ni 15."],
+ ["emp",()=>{const v=$("emp").value;return(v!==""&&+v>=0&&Number.isInteger(+v))||"Indicá un número, aunque sea 0."}],
+ ["bus",()=>!!document.querySelector("input[name=bus]:checked")||"Elegí una opción."],
+ ["cuando",()=>!!document.querySelector("input[name=inv]:checked")||"Elegí una opción."]
+];
+$("f").addEventListener("submit",e=>{
+ e.preventDefault();
+ let firstBad=null;
+ fields.forEach(([id,fn])=>{const r=fn(),ok=r===true;$("e-"+id).textContent=ok?"":r;const el=$(id);if(el)el.setAttribute("aria-invalid",ok?"false":"true");if(!ok&&!firstBad)firstBad=id});
+ if(firstBad){($(firstBad)||document.querySelector("input[name=bus]")).focus();return}
+ const d={nombre:$("nombre").value.trim(),wa:$("wa").value.trim(),emp:+$("emp").value,bus:document.querySelector("input[name=bus]:checked").value,cuando:document.querySelector("input[name=inv]:checked").value};
+ const ment=d.bus==="ceo"&&d.emp<=CONFIG.cortePersonas;
+ const dudoso=d.bus==="ceo"&&d.emp>CONFIG.cortePersonas;
+ const cuando=fmt(selDay)+" a las "+selTime+" h (hora de Buenos Aires)";
+ const nom=d.nombre.split(" ")[0];
+ $("d-t").textContent="Listo, "+nom+". Tu llamada quedó agendada.";
+ $("d-p").textContent="Te esperamos el "+cuando+". Te escribimos por WhatsApp para confirmar y enviarte el link de la videollamada.";
+ $("d-p2").textContent="En la llamada vemos tu caso y te decimos cuál de nuestros programas te conviene.";
+ const busTxt=d.bus==="ceo"?"Dirigir como CEO":"Ordenar la estructura";
+ const msg=["Hola, agendé la llamada \"Evaluamos tu caso\" para el "+cuando+".","Nombre: "+d.nombre,"WhatsApp: "+d.wa,"Personas en la empresa: "+d.emp,"Busca: "+busTxt,"Inversión: "+d.cuando].join("\n");
+ const num=CONFIG.whatsapp.replace(/\D/g,""),b=$("d-btn");
+ if(num)b.href="https://wa.me/"+num+"?text="+encodeURIComponent(msg);else{b.removeAttribute("href");$("d-warn").hidden=false}
+ show("v3");steps(3);
+});
+render();times();
+}
+</script>
+</body>
+</html>
