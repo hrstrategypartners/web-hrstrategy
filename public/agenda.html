@@ -239,7 +239,7 @@ $("f").addEventListener("submit",e=>{
  let firstBad=null;
  fields.forEach(([id,fn])=>{const r=fn(),ok=r===true;$("e-"+id).textContent=ok?"":r;const el=$(id);if(el)el.setAttribute("aria-invalid",ok?"false":"true");if(!ok&&!firstBad)firstBad=id});
  if(firstBad){($(firstBad)||document.querySelector("input[name=bus]")).focus();return}
- const d={nombre:$("nombre").value.trim(),wa:$("wa").value.trim(),emp:+$("emp").value,bus:document.querySelector("input[name=bus]:checked").value,cuando:SIN_PRECIO?"No se pregunta (masterclass)":document.querySelector("input[name=inv]:checked").value};
+ const d={nombre:$("nombre").value.trim(),wa:$("wa").value.trim(),emp:+$("emp").value,bus:document.querySelector("input[name=bus]:checked").value,cuando:SIN_PRECIO?"":document.querySelector("input[name=inv]:checked").value};
  const ment=d.bus==="ceo"&&d.emp<=CONFIG.cortePersonas;
  const dudoso=d.bus==="ceo"&&d.emp>CONFIG.cortePersonas;
  const cuando=fmt(selDay)+" a las "+selTime+" h (hora de Buenos Aires)";
@@ -248,7 +248,7 @@ $("f").addEventListener("submit",e=>{
  $("d-p").textContent="Te esperamos el "+cuando+". Te escribimos por WhatsApp para confirmar y enviarte el link de la videollamada.";
  $("d-p2").textContent="En la llamada vemos tu caso y te decimos cuál de nuestros programas te conviene.";
  const busTxt=d.bus==="ceo"?"Dirigir como CEO":"Ordenar la estructura";
- const msg=["Hola, agendé la llamada \"Evaluamos tu caso\" para el "+cuando+".","Nombre: "+d.nombre,"WhatsApp: "+d.wa,"Personas en la empresa: "+d.emp,"Busca: "+busTxt,"Inversión: "+d.cuando].concat(ORIGEN?["Origen: "+ORIGEN]:[]).join("\n");
+ const msg=["Hola, agendé la llamada \"Evaluamos tu caso\" para el "+cuando+".","Nombre: "+d.nombre,"WhatsApp: "+d.wa,"Personas en la empresa: "+d.emp,"Busca: "+busTxt].concat(d.cuando?["Inversión: "+d.cuando]:[]).concat(ORIGEN?["Origen: "+ORIGEN]:[]).join("\n");
  if(CONFIG.endpoint){try{fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",body:JSON.stringify({agenda:{llamada:cuando+(ORIGEN?" · Origen: "+ORIGEN:""),nombre:d.nombre,whatsapp:d.wa,personas:d.emp,busca:busTxt,inversion:d.cuando}})})}catch(err){}}
  const num=CONFIG.whatsapp.replace(/\D/g,""),b=$("d-btn");
  if(num)b.href="https://wa.me/"+num+"?text="+encodeURIComponent(msg);else{b.removeAttribute("href");$("d-warn").hidden=false}
