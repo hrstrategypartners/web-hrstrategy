@@ -145,14 +145,14 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:44px;d
       <label class="opt"><input type="radio" name="bus" value="est">Ordenar la estructura de mi empresa: roles, procesos y equipo</label>
      </div>
      <p class="err" id="e-bus"></p>
-     <p class="invlead" style="margin-top:20px">Para acceder a alguno de nuestros programas que van a potenciar tu negocio, se requiere una inversión de entre USD 1.000 y USD 3.500.</p>
+     <div id="bloque-inv"><p class="invlead" style="margin-top:20px">Para acceder a alguno de nuestros programas que van a potenciar tu negocio, se requiere una inversión de entre USD 1.000 y USD 3.500.</p>
      <span class="lg" id="lb-inv">¿Estás en posición de invertir? *</span>
      <div role="radiogroup" aria-labelledby="lb-inv" id="cuando">
       <label class="opt"><input type="radio" name="inv" value="Sí puedo invertir">Sí puedo invertir</label>
       <label class="opt"><input type="radio" name="inv" value="Sí, si puedo hacerlo en cuotas">Sí, si puedo hacerlo en cuotas</label>
       <label class="opt"><input type="radio" name="inv" value="No, hoy no estoy para invertir">No, hoy no estoy para invertir</label>
      </div>
-     <p class="err" id="e-cuando"></p>
+     <p class="err" id="e-cuando"></p></div>
      <button class="btn" type="submit">Confirmar llamada</button>
     </form>
    </div>
@@ -190,6 +190,8 @@ const MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","se
 const DIA=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 const fmt=d=>DIA[d.getDay()]+" "+d.getDate()+" de "+MES[d.getMonth()];
 const ORIGEN=(new URLSearchParams(location.search).get("origen")||"").replace(/[^\w-]/g,"").slice(0,30); // ej. /agenda?origen=masterclass
+const SIN_PRECIO=ORIGEN==="masterclass"; // desde la masterclass no se muestran precios: se dicen en la llamada
+if(SIN_PRECIO)$("bloque-inv").hidden=true;
 
 
 const today=new Date();today.setHours(0,0,0,0);
@@ -230,14 +232,14 @@ const fields=[
  ["wa",()=>$("wa").value.replace(/\D/g,"").length>=10||"Escribí tu WhatsApp con código de área, sin 0 ni 15."],
  ["emp",()=>{const v=$("emp").value;return(v!==""&&+v>=0&&Number.isInteger(+v))||"Indicá un número, aunque sea 0."}],
  ["bus",()=>!!document.querySelector("input[name=bus]:checked")||"Elegí una opción."],
- ["cuando",()=>!!document.querySelector("input[name=inv]:checked")||"Elegí una opción."]
+ ["cuando",()=>SIN_PRECIO||!!document.querySelector("input[name=inv]:checked")||"Elegí una opción."]
 ];
 $("f").addEventListener("submit",e=>{
  e.preventDefault();
  let firstBad=null;
  fields.forEach(([id,fn])=>{const r=fn(),ok=r===true;$("e-"+id).textContent=ok?"":r;const el=$(id);if(el)el.setAttribute("aria-invalid",ok?"false":"true");if(!ok&&!firstBad)firstBad=id});
  if(firstBad){($(firstBad)||document.querySelector("input[name=bus]")).focus();return}
- const d={nombre:$("nombre").value.trim(),wa:$("wa").value.trim(),emp:+$("emp").value,bus:document.querySelector("input[name=bus]:checked").value,cuando:document.querySelector("input[name=inv]:checked").value};
+ const d={nombre:$("nombre").value.trim(),wa:$("wa").value.trim(),emp:+$("emp").value,bus:document.querySelector("input[name=bus]:checked").value,cuando:SIN_PRECIO?"No se pregunta (masterclass)":document.querySelector("input[name=inv]:checked").value};
  const ment=d.bus==="ceo"&&d.emp<=CONFIG.cortePersonas;
  const dudoso=d.bus==="ceo"&&d.emp>CONFIG.cortePersonas;
  const cuando=fmt(selDay)+" a las "+selTime+" h (hora de Buenos Aires)";
