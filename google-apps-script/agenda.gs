@@ -1,22 +1,22 @@
-/**
- * Agenda "Evaluamos tu caso" (link de la bio).
- * Recibe cada reserva de public/agenda.html, la guarda en la hoja "Agenda"
- * de esta planilla y te manda un correo a la cuenta de Gmail que publica el script.
- * Pasos: ver google-apps-script/README-agenda.md
- */
+// HRSP · Agenda "Evaluamos tu caso" → planilla + aviso por Gmail
+const AVISO = "hrstrategypartners2.0@gmail.com";
+const COLS = ["Fecha de registro","Llamada (día y hora)","Nombre","WhatsApp","Personas en la empresa","Qué busca","Inversión","Estado"];
+
 function doPost(e) {
-  var d = JSON.parse(e.postData.contents).agenda || {};
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sh = ss.getSheetByName('Agenda') || ss.insertSheet('Agenda');
-  if (sh.getLastRow() === 0) {
-    sh.appendRow(['Recibido', 'Llamada', 'Nombre', 'WhatsApp', 'Personas', 'Busca', 'Inversión']);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    if (sh.getLastRow() === 0) { sh.appendRow(COLS); sh.setFrozenRows(1); }
+    const a = (JSON.parse(e.postData.contents) || {}).agenda || {};
+    const t = v => { v = String(v == null ? "" : v); return /^[=+\-@]/.test(v) ? "'" + v : v; };
+    const datos = [a.llamada, a.nombre, a.whatsapp, a.personas, a.busca, a.inversion];
+    sh.appendRow([new Date()].concat(datos.map((v, i) => i === 2 ? "'" + String(v || "") : t(v))).concat(["Nuevo"]));
+    MailApp.sendEmail(AVISO, "Nueva llamada agendada: " + a.nombre,
+      COLS.slice(1, 7).map((c, i) => c + ": " + datos[i]).join("\n") +
+      "\n\nPlanilla: " + SpreadsheetApp.getActiveSpreadsheet().getUrl());
+    return ContentService.createTextOutput("ok");
+  } finally {
+    lock.releaseLock();
   }
-  sh.appendRow([new Date(), d.llamada, d.nombre, d.whatsapp, d.personas, d.busca, d.inversion]);
-  MailApp.sendEmail(
-    Session.getEffectiveUser().getEmail(),
-    'Nueva llamada agendada: ' + d.nombre + ' (' + d.llamada + ')',
-    'Llamada: ' + d.llamada + '\nNombre: ' + d.nombre + '\nWhatsApp: ' + d.whatsapp +
-    '\nPersonas en la empresa: ' + d.personas + '\nBusca: ' + d.busca + '\nInversión: ' + d.inversion
-  );
-  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
 }
