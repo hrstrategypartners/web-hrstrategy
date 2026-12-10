@@ -175,6 +175,7 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 /* ===== CAMPOS EDITABLES ===== */
 const CONFIG={
  whatsapp:"5493872289285",            // WhatsApp de HRSP que recibe las reservas
+ endpoint:"",                         // URL /exec del Apps Script (google-apps-script/agenda.gs): guarda la reserva y te manda un Gmail
  dias:[1,2,3,4,5],                    // días con llamadas: 1 lunes … 5 viernes
  horarios:["10:00","12:00","13:00","16:00","19:00"],  // supuesto: ajustar a la agenda de la asistente
  feriados:["2026-12-25","2027-01-01"],
@@ -245,6 +246,7 @@ $("f").addEventListener("submit",e=>{
  $("d-p2").textContent="En la llamada vemos tu caso y te decimos cuál de nuestros programas te conviene.";
  const busTxt=d.bus==="ceo"?"Dirigir como CEO":"Ordenar la estructura";
  const msg=["Hola, agendé la llamada \"Evaluamos tu caso\" para el "+cuando+".","Nombre: "+d.nombre,"WhatsApp: "+d.wa,"Personas en la empresa: "+d.emp,"Busca: "+busTxt,"Inversión: "+d.cuando].join("\n");
+ if(CONFIG.endpoint){try{fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",body:JSON.stringify({agenda:{llamada:cuando,nombre:d.nombre,whatsapp:d.wa,personas:d.emp,busca:busTxt,inversion:d.cuando}})})}catch(err){}}
  const num=CONFIG.whatsapp.replace(/\D/g,""),b=$("d-btn");
  if(num)b.href="https://wa.me/"+num+"?text="+encodeURIComponent(msg);else{b.removeAttribute("href");$("d-warn").hidden=false}
  show("v3");steps(3);
