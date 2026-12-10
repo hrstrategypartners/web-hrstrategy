@@ -189,6 +189,7 @@ const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const DIA=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 const fmt=d=>DIA[d.getDay()]+" "+d.getDate()+" de "+MES[d.getMonth()];
+const ORIGEN=(new URLSearchParams(location.search).get("origen")||"").replace(/[^\w-]/g,"").slice(0,30); // ej. /agenda?origen=masterclass
 
 
 const today=new Date();today.setHours(0,0,0,0);
@@ -245,8 +246,8 @@ $("f").addEventListener("submit",e=>{
  $("d-p").textContent="Te esperamos el "+cuando+". Te escribimos por WhatsApp para confirmar y enviarte el link de la videollamada.";
  $("d-p2").textContent="En la llamada vemos tu caso y te decimos cuál de nuestros programas te conviene.";
  const busTxt=d.bus==="ceo"?"Dirigir como CEO":"Ordenar la estructura";
- const msg=["Hola, agendé la llamada \"Evaluamos tu caso\" para el "+cuando+".","Nombre: "+d.nombre,"WhatsApp: "+d.wa,"Personas en la empresa: "+d.emp,"Busca: "+busTxt,"Inversión: "+d.cuando].join("\n");
- if(CONFIG.endpoint){try{fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",body:JSON.stringify({agenda:{llamada:cuando,nombre:d.nombre,whatsapp:d.wa,personas:d.emp,busca:busTxt,inversion:d.cuando}})})}catch(err){}}
+ const msg=["Hola, agendé la llamada \"Evaluamos tu caso\" para el "+cuando+".","Nombre: "+d.nombre,"WhatsApp: "+d.wa,"Personas en la empresa: "+d.emp,"Busca: "+busTxt,"Inversión: "+d.cuando].concat(ORIGEN?["Origen: "+ORIGEN]:[]).join("\n");
+ if(CONFIG.endpoint){try{fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",body:JSON.stringify({agenda:{llamada:cuando+(ORIGEN?" · Origen: "+ORIGEN:""),nombre:d.nombre,whatsapp:d.wa,personas:d.emp,busca:busTxt,inversion:d.cuando}})})}catch(err){}}
  const num=CONFIG.whatsapp.replace(/\D/g,""),b=$("d-btn");
  if(num)b.href="https://wa.me/"+num+"?text="+encodeURIComponent(msg);else{b.removeAttribute("href");$("d-warn").hidden=false}
  show("v3");steps(3);
