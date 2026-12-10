@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masterclass Primero la estructura, después la escala | HR Strategy Partners</title>
+<meta name="claude:search" content="Página de inscripción a una masterclass gratuita de 60 minutos para dueños de negocios. El nombre de la clase encabeza la página; muestra el tablero que el asistente completa en vivo, lo que se lleva (su número, las palancas que lo mueven, su próximo puesto y su rol), la objeción principal respondida y un formulario corto de tres campos que envía la inscripción por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ejecutiva, primera persona de Caro; cada promesa con un número.
+   IDEA: el tablero que cada participante completa en vivo.
+   PICTURE: hoja de trabajo con celdas en blanco y la fórmula.
+   COLOUR and TYPE: paleta HRSP (navy, azul, violeta, magenta, teal) con Cormorant Garamond + Outfit, como el tablero de resultados HRSP. Sin verde.
+   LAYOUT: hero hoja + formulario; bandas: número/sistema/rol, para quién, objeción, agenda, cierre. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F8F7FC,#0F1224);--panel:light-dark(#FFFFFF,#171B33);--ink:light-dark(#14192E,#ECEAF6);--muted:light-dark(#5F6580,#A9ADC6);
+--line:light-dark(#E6E3F0,#2C3150);--blue:light-dark(#1B4E9F,#7FA6EA);--vio:light-dark(#7B5CC4,#A890EA);--mag:light-dark(#C84FAE,#E77CCB);
+--teal:light-dark(#2B8698,#5FC0D2);--bad:light-dark(#B4234F,#F0779A);--soft:light-dark(#F1EEFA,#21254A);
+--grad:linear-gradient(135deg,#1B4E9F 0%,#7B5CC4 55%,#C84FAE 100%);--shadow:0 16px 40px rgba(27,34,80,.08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,66px);line-height:1.02;letter-spacing:-.4px;color:var(--vio)}
+h2{font-size:clamp(30px,3.4vw,40px);line-height:1.08}
+h3{font-size:18px;line-height:1.3;font-weight:600;margin:0}
+p{margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card.top:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--grad)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.head b{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.85fr);gap:clamp(22px,3.5vw,48px);align-items:start;margin-top:clamp(18px,3vw,36px)}
+.sub{font-size:clamp(20px,2.2vw,25px);line-height:1.3;font-weight:500;margin-top:16px;max-width:40ch}
+.lead{font-size:18px;color:var(--muted);margin-top:16px;max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap;background:var(--soft);color:var(--vio);font-weight:500}
+.chip.tbd{background:transparent;border:1px dashed var(--line);color:var(--muted)}
+.sheet{margin-top:28px;padding:22px}
+.sheet .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.sheet .t span{font-size:13px;color:var(--muted)}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.r small{display:block;color:var(--muted);font-size:14px}
+.cell{font-weight:600;white-space:nowrap;border-bottom:2px solid var(--vio);padding:2px 4px 2px 20px;min-width:118px;text-align:right;color:var(--muted)}
+.r.res{border-bottom:0;margin-top:6px;padding:14px;border-radius:12px;background:var(--soft)}
+.r.res .cell{border-color:var(--mag);color:var(--mag);font-size:19px}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.form{padding:clamp(20px,2.4vw,30px);position:sticky;top:20px}
+.form h2{font-size:30px}
+.form p.s{color:var(--muted);font-size:15px;margin-top:6px}
+label{display:block;font-weight:600;font-size:14px;margin-top:16px}
+input{display:block;width:100%;margin-top:6px;font:16px Outfit,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-height:46px}
+input:focus{outline:3px solid color-mix(in srgb,var(--vio) 35%,transparent);border-color:var(--vio)}
+input[aria-invalid=true]{border-color:var(--bad)}
+.err{color:var(--bad);font-size:14px;margin-top:4px}
+.btn{display:inline-flex;justify-content:center;align-items:center;width:100%;margin-top:22px;min-height:50px;border:0;border-radius:14px;background:var(--grad);color:#fff;font:600 17px Outfit,sans-serif;cursor:pointer;text-decoration:none;padding:12px 20px;box-shadow:0 10px 22px rgba(123,92,196,.25)}
+.btn:hover{filter:brightness(1.07)}.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fine{font-size:13px;color:var(--muted);margin-top:12px}
+.done{display:none}.done.on{display:block}
+.done p{margin-top:10px}
+.warn{margin-top:12px;font-size:14px;color:var(--bad)}
+.rep{border:0;padding:0;margin:16px 0 0}.rep legend{font-weight:600;font-size:14px;padding:0}
+.opt{display:flex;align-items:center;gap:10px;font-weight:400;font-size:15px;margin-top:8px}.opt input{width:auto;min-height:0;margin:0}
+.alt{background:var(--panel)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:26px}
+.cols .card{padding:22px;box-shadow:none}
+.cols .lbl{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:700;color:var(--vio);line-height:1}
+.cols h3{margin-top:10px}
+.cols p{color:var(--muted);margin-top:8px;font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:start}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:15px 0;border-bottom:1px solid var(--line);font-size:18px;font-weight:500}
+.list li:first-child{padding-top:0}
+.q{font-family:"Cormorant Garamond",serif;font-size:clamp(30px,3.4vw,40px);font-weight:700;line-height:1.1}
+.q span{display:block;color:var(--mag)}
+.data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.data div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);font-size:15px;color:var(--muted)}
+.data b{display:block;color:var(--ink);font-weight:600}
+.two .a p+p{margin-top:12px}
+.bridge{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:16px;margin-top:26px}
+.step{padding:22px}
+.step .tag{font-size:13px;font-weight:600;color:var(--muted)}
+.step h3{font-family:"Cormorant Garamond",serif;font-size:26px;margin-top:6px}
+.step p{color:var(--muted);margin-top:8px;font-size:16px}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.ph{border-top:4px solid var(--c);padding-top:10px}
+.ph b{display:block;font-size:15px}
+.ph span{display:block;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.4}
+.role{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.role .card{padding:20px;box-shadow:none}
+.role .card p{color:var(--muted);margin-top:6px;font-size:16px}
+.role .to{border-color:var(--vio)}
+.agenda{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:26px}
+.agenda .card{padding:18px;box-shadow:none}
+.agenda .min{font-family:"Cormorant Garamond",serif;font-size:32px;font-weight:700;color:var(--blue);white-space:nowrap}
+.agenda p{color:var(--muted);margin-top:6px;font-size:15px}
+.close{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.close .btn{width:auto;margin:0}
+footer{font-size:14px;color:var(--muted)}
+@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.hero,.two,.bridge{grid-template-columns:minmax(0,1fr)}.form{position:static}.agenda{grid-template-columns:minmax(0,1fr)}.hero{row-gap:0}.hero>div:first-child{display:contents}.form{order:1;margin-top:24px}.sheet{order:2}}
+@media(max-width:420px){.band{padding-left:14px;padding-right:14px}.head{font-size:13px}.cell{min-width:0;padding-left:8px}.data{grid-template-columns:minmax(0,1fr)}.close .btn{width:100%}}
+@media(max-width:600px){.cols,.role{grid-template-columns:minmax(0,1fr)}.phases,.data{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="band">
+ <div class="wrap">
+  <div class="head"><span>Masterclass gratuita · online y en vivo · 60 minutos</span><span>con <b>Caro Navamuel</b></span></div>
+  <div class="hero">
+   <div>
+    <h1 id="tema">Primero la estructura, después la escala</h1>
+    <p class="sub" id="titulo">En 60 minutos calculás cuánto tenés que vender por mes para pagar tu próximo puesto y dejar de ser el motor de tu negocio.</p>
+    <p class="lead">Traés los números de tu último mes y te vas con tu número, el sistema que lo mueve, lo que cuesta en ventas tu próximo puesto y el rol que te toca como CEO para dirigirlo sin depender de tus horas.</p>
+    <div class="meta" id="meta"></div>
+
+    <div class="card top sheet" aria-label="Tu tablero de dirección, que completás en la clase">
+     <div class="t"><h3>Tu tablero de dirección</h3><span>se completa en vivo</span></div>
+     <div class="r"><div>Costos fijos del mes<small>alquiler, sueldos, servicios, impuestos fijos</small></div><span class="cell">$ tu número</span></div>
+     <div class="r"><div>Tu sueldo a valor de mercado<small>lo que costaría pagarle a alguien por tu trabajo</small></div><span class="cell">$ tu número</span></div>
+     <div class="r"><div>Ganancia que querés por mes<small>lo que el negocio tiene que dejarte</small></div><span class="cell">$ tu número</span></div>
+     <div class="r"><div>Margen que te deja cada venta<small>precio menos lo que te cuesta venderla</small></div><span class="cell">% tu número</span></div>
+     <div class="r res"><div><b>Ventas que necesitás por mes</b></div><span class="cell">$ tu meta</span></div>
+     <p class="note">(costos fijos + tu sueldo + ganancia buscada) ÷ margen por venta</p>
+    </div>
+   </div>
+
+   <div class="card top form" id="inscripcion">
+    <form id="f" novalidate>
+     <h2>Reservá tu lugar</h2>
+     <p class="s">Gratuita. Al enviar este formulario, en esta misma pantalla aparece el botón para entrar al grupo de WhatsApp de la clase: ahí te llegan el link y los recordatorios.</p>
+     <label for="nombre">Nombre y apellido</label>
+     <input id="nombre" name="nombre" autocomplete="name" required>
+     <p class="err" id="e-nombre"></p>
+     <label for="wa">WhatsApp</label>
+     <input id="wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="387 555 1234" required>
+     <p class="err" id="e-wa"></p>
+     <label for="emp">Cantidad de personas que trabajan con vos</label>
+     <input id="emp" name="emp" type="number" inputmode="numeric" min="0" step="1" required>
+     <p class="err" id="e-emp"></p>
+     <button class="btn" type="submit">Quiero mi lugar</button>
+     <p class="fine">Uso tus datos solo para enviarte el acceso y los recordatorios de esta clase. La clase se graba solo para uso interno; la grabación no se comparte.</p>
+    </form>
+    <div class="done" id="done" aria-live="polite">
+     <h2 id="d-t">Último paso</h2>
+     <p id="d-p">Sumate al grupo de WhatsApp de la masterclass. Ahí está fijada la bienvenida y te llegan los recordatorios y el link de acceso.</p>
+     <a class="btn" id="d-btn" href="#" target="_blank" rel="noopener">Unirme al grupo</a>
+     <p class="warn" id="d-warn" hidden>Falta configurar el link del grupo de WhatsApp.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Un número no dirige una empresa. Te vas con lo que lo hace funcionar.</h2>
+  <div class="cols">
+   <div class="card"><div class="lbl">Tu número</div><h3>Venta necesaria y brecha</h3><p>Cuánto tenés que vender por mes para pagar tu trabajo a valor de mercado y quedarte con la ganancia que definiste, y cuánto te falta hoy para llegar.</p></div>
+   <div class="card"><div class="lbl">Tu sistema</div><h3>Las palancas que lo mueven</h3><p>Precio, costo de cada venta, costos fijos y volumen de ventas. Calculás cuánto mueve cada una tu número y cuál conviene tocar primero en tu negocio.</p></div>
+   <div class="card"><div class="lbl">Tu estructura</div><h3>Tu próximo puesto, en ventas</h3><p>Cuánto más tenés que vender por mes para pagar a la próxima persona que sumes, antes de contratarla.</p></div>
+   <div class="card"><div class="lbl">Tu rol</div><h3>Mirarlo cada lunes</h3><p>El dueño que dirige mira este número cada semana y decide con él: precio, qué vender y a quién sumar.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap two">
+  <div><h2>Para quién es</h2><p class="lead">Para emprendedores y dueños que todavía son el motor de su negocio y quieren dirigirlo con números.</p></div>
+  <ul class="list">
+   <li>Vendés más que el año pasado y no podés decir cuánto ganás.</li>
+   <li>Fijás precios mirando al mercado, no a tu margen.</li>
+   <li>Querés contratar a alguien y no sabés cuánto más tenés que vender para pagarlo.</li>
+   <li>Cada decisión de plata pasa por vos y la tomás sin un número de referencia.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap two">
+  <p class="q">“No soy de números.”<span>No hace falta.</span></p>
+  <div class="a">
+   <p>No necesitás saber de finanzas ni traer un balance. Alcanza con seis datos, los que ya tenés en tu cuaderno, tu sistema o tu contador:</p>
+   <div class="data">
+    <div><b>Lo que vendiste</b>total del mes</div>
+    <div><b>Tus costos fijos</b>lo que pagás vendas o no</div>
+    <div><b>Lo que te costó vender eso</b>mercadería, insumos, comisiones</div>
+    <div><b>La ganancia que querés</b>lo que el negocio tiene que dejarte por mes</div>
+    <div><b>Tu sueldo a valor de mercado</b>lo que le pagarías a alguien por hacer tu trabajo</div>
+    <div><b>Tu próximo puesto</b>cuánto te costaría por mes la persona que querés sumar</div>
+   </div>
+   <p>Tené esos datos a mano el día de la clase. En vivo los cargás conmigo en tu tablero, que calcula solo y te queda guardado con tus números. El cálculo lo hago con vos, paso a paso y en vivo. Si un dato no lo tenés exacto, trabajamos con una estimación y te muestro cómo afinarlo después.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap close">
+  <div><h2>Primero la estructura, después la escala.</h2><p class="lead">Una hora de trabajo sobre tu negocio real. Te vas con tu tablero completo y tus números calculados.</p></div>
+  <a class="btn" href="#inscripcion">Reservar mi lugar</a>
+ </div>
+</section>
+
+<footer class="band alt"><div class="wrap">Caro Navamuel · Fundadora de HR Strategy Partners</div></footer>
+
+<script>
+{
+/* ===== CAMPOS EDITABLES ===== Dejar "" para mostrar "a confirmar". */
+const CONFIG={
+ tema:"Primero la estructura, después la escala",          // nombre de la masterclass
+ titulo:"",        // reemplaza el título principal si hace falta
+ fecha:"Jueves 14 de enero",         // próxima fecha; después cada 2 semanas
+ hora:"19 h (hora Argentina)",
+ grupo:"https://chat.whatsapp.com/FLvUkDM7TGvLWaExW0vdS7",   // link del grupo de WhatsApp de la masterclass (mismo grupo para 14/1 y 28/1)
+ canal:"pauta",    // canal de origen que se registra en el CRM
+ planilla:"https://script.google.com/macros/s/AKfycbwEZVXehPlWoc3TBUR5xxIzd0lYl35xOYp6ARyptYupwJKi1htXVmqgH0IZr5njl1s-/exec"   // Apps Script: guarda cada inscripto en la hoja "Masterclass" de la planilla de la agenda
+};
+
+const $=id=>document.getElementById(id);
+if(CONFIG.tema)$("tema").textContent=CONFIG.tema;
+if(CONFIG.titulo)$("titulo").textContent=CONFIG.titulo;
+const chip=(t,tbd)=>{const s=document.createElement("span");s.className="chip"+(tbd?" tbd":"");s.textContent=t;return s};
+$("meta").append(chip(CONFIG.fecha||"Fecha a confirmar",!CONFIG.fecha),chip(CONFIG.hora||"Horario a confirmar",!CONFIG.hora),chip("Gratuita"));
+
+
+const fields=[
+ ["nombre",v=>v.trim().length>=3||"Escribí tu nombre y apellido."],
+ ["wa",v=>v.replace(/\D/g,"").length>=10||"Escribí tu WhatsApp con código de área, sin 0 ni 15."],
+ ["emp",v=>(v!==""&&+v>=0&&Number.isInteger(+v))||"Indicá un número, aunque sea 0."]
+];
+const check=(id,fn)=>{const el=$(id),r=fn(el.value),ok=r===true;el.setAttribute("aria-invalid",ok?"false":"true");$("e-"+id).textContent=ok?"":r;return ok};
+fields.forEach(([id,fn])=>$(id).addEventListener("blur",()=>{if($(id).value)check(id,fn)}));
+
+$("f").addEventListener("submit",e=>{
+ e.preventDefault();
+ const ok=fields.map(([id,fn])=>check(id,fn));
+ const bad=ok.indexOf(false);
+ if(bad>-1){$(fields[bad][0]).focus();return}
+ const d=Object.fromEntries(fields.map(([id])=>[id,$(id).value.trim()]));
+ if(CONFIG.planilla){try{fetch(CONFIG.planilla,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify({masterclass:{clase:CONFIG.fecha,nombre:d.nombre,whatsapp:d.wa,personas:d.emp,canal:CONFIG.canal}})})}catch(err){}}
+ const b=$("d-btn");
+ if(CONFIG.grupo){b.href=CONFIG.grupo}else{b.removeAttribute("href");b.style.opacity=".5";$("d-warn").hidden=false}
+ $("d-t").textContent="Último paso, "+d.nombre.split(" ")[0];
+ $("f").style.display="none";$("done").classList.add("on");b.focus();
+});
+}
+</script>
+</body>
+</html>
