@@ -273,7 +273,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mag);outline-offset
   </div>
   <div class="cta">
    <p>Esto es lo que trabajamos en la mentoría Estructura CEO, con tu empresa completa y tus datos reales. Si querés ver si es para vos, agendá una llamada de 30 minutos con el equipo de HRSP.</p>
-   <a class="go" id="go" href="/agenda?origen=masterclass">Agendar mi llamada</a>
+   <a class="go" id="go" href="https://hrstrategypartners.com.ar/agenda?origen=masterclass">Agendar mi llamada</a>
    <p class="purl">Agendá tu llamada en hrstrategypartners.com.ar/agenda?origen=masterclass</p>
   </div>
   <div class="row">
@@ -292,7 +292,7 @@ const VACIO=()=>({memoria:0,fijos:0,sueldo:0,ventas:0,var:0,gan:0,tasks:T0(),sue
 const CASO={memoria:0,fijos:7000000,sueldo:3500000,ventas:22000000,var:12100000,gan:1500000,
  tasks:[{n:"Coordinar la agenda de las cuadrillas y avisar a los clientes",h:8,o:"si",w:"no"},{n:"Presupuestar cada trabajo",h:7,o:"si",w:"no"},{n:"Comprar repuestos e insumos",h:6,o:"si",w:"no"},{n:"Visitar a los clientes grandes",h:5,o:"no",w:"no"},{n:"Cobrar y seguir pagos",h:4,o:"si",w:"si"}],
  suelta:0,regla:"",quien:"nuevo",puesto:1920000,decision:"Actualizar los contratos anuales de mantenimiento que no se revisan hace más de un año",hdec:4,yn:"no"};
-const DEMO=new URLSearchParams(location.search).get("caso")==="disertante";
+const DEMO=new URLSearchParams(location.search).get("caso")==="disertante"||location.hash==="#caso-disertante";
 const KEY="tablero-masterclass-3pilares";
 const nums=["memoria","fijos","sueldo","ventas","var","gan","puesto","hdec"];
 const $=id=>document.getElementById(id);
