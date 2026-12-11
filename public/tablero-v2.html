@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tu tablero de dirección v2 | HR Strategy Partners</title>
+<meta name="claude:search" content="Versión 2 del tablero que cada asistente a la masterclass Primero la estructura, después la escala completa en vivo, en tres pilares: tu número (casilleros 0 a 8), tu estructura (9 a 15: lo que pasa por vos, horas que se pueden soltar, la primera tarea que soltás, a quién y cuánto hay que vender para pagar un puesto nuevo) y tu rol (16 a 19: la decisión de dueño que venís postergando, horas que pide, horas que recuperás, con qué número se mide). Cierra con tus 3 respuestas, lo que todavía no resolviste y el botón para agendar la llamada, sin precios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: tablero del asistente en tres pilares (número, estructura, rol), se completa en vivo
+   COLOUR blanco, azul HRSP #1B4E9F lo que carga el asistente, violeta #7B5CC4 lo que se calcula solo, magenta brecha y pendientes
+   TYPE Outfit 700 cifras y títulos + Outfit 400 texto
+   LAYOUT cada pilar: casilleros a la izquierda, resultado a la derecha; teléfono: casilleros primero */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1224);--ink:light-dark(#141a33,#eceff8);--soft:light-dark(#566079,#a9b1c8);
+--line:light-dark(#dde2ee,#2a3250);--panel:light-dark(#f5f7fc,#151c33);--card:light-dark(#ffffff,#1a2240);
+--blue:light-dark(#1b4e9f,#7fa6ee);--vio:light-dark(#7b5cc4,#b29cf2);--mag:light-dark(#b8358f,#ef86c9);
+--z1:light-dark(#fbe7f1,#3a1c33);--z2:light-dark(#efeaf9,#2a2448);--z3:light-dark(#e6eefa,#1c2c52)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,44px)}
+h2{font-size:clamp(22px,2.6vw,28px)}
+h3{font-size:17px;letter-spacing:0;line-height:1.3}
+p{margin:0}
+.band{padding:clamp(22px,3.4vw,44px) max(5vw,16px)}
+.band.alt{background:var(--panel)}
+.wrap{max-width:1200px;margin:0 auto}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:15px;margin-bottom:14px}
+.top b{color:var(--ink);font-weight:600}
+.sub{color:var(--soft);margin-top:10px;max-width:68ch}
+.demo{display:none;margin-top:12px;padding:8px 12px;border-radius:10px;background:var(--z2);font-size:14px;font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;color:var(--soft)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.pill{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.ask{color:var(--soft);margin-top:6px;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:22px;align-items:start}
+.in{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.band:not(.alt) .in{background:var(--panel)}
+.note{font-size:14px;color:var(--soft);margin-top:4px}
+label,.lbl{display:flex;gap:8px;align-items:flex-start;font-weight:600;font-size:15px;margin-top:14px}
+label small,.lbl small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.n{flex:none;display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:7px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;line-height:1}
+.n.c{background:var(--vio)}
+.f{display:flex;align-items:center;margin-top:6px;border:1.5px solid color-mix(in srgb,var(--blue) 45%,var(--line));border-radius:10px;background:var(--card)}
+.f span{padding:0 0 0 12px;color:var(--soft);font-weight:600}
+.f span.u{padding:0 12px 0 0}
+input,select{flex:1;width:100%;font:600 16px Outfit,sans-serif;color:var(--ink);background:transparent;border:0;padding:11px 12px;min-height:44px;text-align:right;font-variant-numeric:tabular-nums}
+input.t,select{text-align:left;font-weight:500}
+select{appearance:auto}
+.f:focus-within{outline:3px solid color-mix(in srgb,var(--blue) 35%,transparent);border-color:var(--blue)}
+.seg,.yn{display:flex;gap:6px;margin-top:6px}
+.seg button,.yn button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:600 15px Outfit,sans-serif;cursor:pointer;padding:4px 8px}
+.seg button[aria-pressed=true],.yn button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.conv{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px;font-variant-numeric:tabular-nums;background:var(--card);border:1px solid var(--line)}
+.conv th,.conv td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line)}
+.conv th:first-child,.conv td:first-child{text-align:left}
+.conv th{font-weight:600;color:var(--soft);font-size:13px}
+/* tareas */
+.task{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;background:var(--card)}
+.task .r1{display:grid;grid-template-columns:minmax(0,1fr) 5em;gap:8px}
+.task .f{margin-top:0}
+.task .r2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;font-size:13px;color:var(--soft)}
+.task .yn{margin-top:4px}
+.task .yn button{min-height:36px;font-size:14px}
+/* resultados */
+.card{border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.4vw,26px);background:var(--card)}
+.state{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:6px 12px;border-radius:999px;background:var(--z2)}
+.state i{width:10px;height:10px;border-radius:50%;background:var(--vio)}
+.state.s1{background:var(--z1)}.state.s1 i{background:var(--mag)}
+.state.s3{background:var(--z3)}.state.s3 i{background:var(--blue)}
+.big{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-end;margin-top:14px}
+.big div p{color:var(--soft);font-size:15px;display:flex;gap:6px;align-items:center}
+.num{font-weight:700;font-size:clamp(32px,4.6vw,54px);line-height:1;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--vio)}
+.num.m{font-size:clamp(26px,3.2vw,36px);color:var(--mag)}
+.pc{font-weight:600;color:var(--mag);font-size:16px;margin-top:4px}
+.mem{margin-top:12px;font-size:15px;color:var(--soft)}
+.mem b{color:var(--ink);font-variant-numeric:tabular-nums}
+.gauge{position:relative;margin-top:34px;height:46px}
+.track{position:absolute;inset:0;border-radius:8px;overflow:hidden;display:flex}
+.track b{display:block;height:100%}
+.track b:nth-child(1){background:var(--z1)}.track b:nth-child(2){background:var(--z2)}.track b:nth-child(3){background:var(--z3)}
+.mk{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink);transform:translateX(-1px)}
+.mk em{position:absolute;bottom:100%;font-style:normal;font-size:13px;color:var(--soft);white-space:nowrap;transform:translateX(-50%);padding-bottom:2px}
+.needle{position:absolute;top:8px;bottom:8px;width:14px;border-radius:7px;background:var(--mag);transform:translateX(-7px);box-shadow:0 0 0 3px var(--card);transition:left .5s ease}
+@media(prefers-reduced-motion:reduce){.needle{transition:none}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:14px;color:var(--soft)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.read{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:17px;max-width:70ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:12px;margin-top:14px}
+.tl{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+.tl p{color:var(--soft);font-size:14px;display:flex;gap:6px;align-items:center}
+.tl .v{font-weight:700;font-size:26px;margin-top:4px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--vio)}
+.tl .d{font-size:14px;color:var(--soft);margin-top:2px}
+.bar{display:flex;height:18px;border-radius:9px;overflow:hidden;margin-top:14px;background:var(--z1)}
+.bar b{display:block;height:100%;background:var(--vio);transition:width .4s}
+/* cierre */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,24px);margin-top:20px}
+.three .card{border-top:4px solid var(--blue)}
+.three h3{color:var(--blue)}
+.three .a{font-size:18px;font-weight:600;margin-top:8px}
+.three .s{color:var(--soft);font-size:14px;margin-top:6px}
+.open{margin-top:22px;border:1.5px solid color-mix(in srgb,var(--mag) 45%,var(--line))}
+.open h3{color:var(--mag);font-size:20px}
+.open ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.open li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.open li i{font-style:normal;font-weight:700;color:var(--mag);min-width:7.5em;font-size:14px;padding-top:2px}
+.cta{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.cta p{max-width:60ch}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none}
+.purl{display:none}
+.row{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Outfit,sans-serif;cursor:pointer}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mk em{font-size:12px}}
+@media print{body{font-size:12px}.band{padding:10px}.row,.cta .go,#msg,.demo{display:none!important}.purl{display:block}.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.in,.card,.tl,.task{break-inside:avoid;box-shadow:none}.num{font-size:30px}.needle{transition:none}.yn button[aria-pressed=false],.seg button[aria-pressed=false]{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <div class="top"><b>Caro Navamuel · HR Strategy Partners</b><span>Masterclass Primero la estructura, después la escala · se completa en vivo</span></div>
+  <h1>Tu tablero de dirección</h1>
+  <p class="sub">Salís de la clase con tres respuestas sobre tu empresa: tu número, tu estructura y tu rol. Lo completamos juntos, casillero por casillero. Tus datos quedan guardados solo en este celular o computadora: no se envían a ningún lado. En el chat compartimos solo porcentajes y sí o no, nunca montos.</p>
+  <p class="demo" id="demo">Caso tipo ficticio de la disertante (empresa de mantenimiento industrial). Los cambios no se guardan.</p>
+  <div class="key"><span><b class="n">1</b> casillero azul: lo cargás vos</span><span><b class="n c">5</b> casillero violeta: se calcula solo</span></div>
+  <label for="memoria"><b class="n">0</b><span>Antes de empezar: mi número de memoria<small>cuánto creés que tenés que vender por mes, sin hacer ninguna cuenta</small></span></label>
+  <div class="f" style="max-width:400px"><span>$</span><input id="memoria" inputmode="numeric"></div>
+ </div>
+</header>
+
+<!-- PILAR 1 · NÚMERO -->
+<section class="band alt" aria-labelledby="h1n">
+ <div class="wrap">
+  <span class="pill">Pilar 1 · Tu número</span>
+  <h2 id="h1n">¿Cuánto tiene que vender tu empresa por mes para crecer sin que lo pagues con tu tiempo?</h2>
+  <p class="ask">Usá los números de tu último mes. Si no tenés uno exacto, estimalo.</p>
+  <div class="grid">
+   <div class="in">
+    <label for="fijos"><b class="n">1</b><span>Lo que pagás vendas o no<small>alquiler, sueldos con cargas, servicios, contador, cuotas; con aguinaldo repartido</small></span></label>
+    <div class="f"><span>$</span><input id="fijos" inputmode="numeric"></div>
+    <label for="sueldo"><b class="n">2</b><span>Tu sueldo de mercado<small>lo que le pagarías a otra persona por hacer tu trabajo</small></span></label>
+    <div class="f"><span>$</span><input id="sueldo" inputmode="numeric"></div>
+    <label for="ventas"><b class="n">3</b><span>Lo que vendiste el último mes<small>sin IVA si sos responsable inscripto</small></span></label>
+    <div class="f"><span>$</span><input id="ventas" inputmode="numeric"></div>
+    <label for="var"><b class="n">4</b><span>Lo que te costó vender eso<small>mercadería, insumos, comisiones, tarjeta, ingresos brutos, envíos</small></span></label>
+    <div class="f"><span>$</span><input id="var" inputmode="numeric"></div>
+    <label for="gan"><b class="n">6</b><span>La ganancia que querés por mes<small>un monto concreto, aparte de tu sueldo</small></span></label>
+    <div class="f"><span>$</span><input id="gan" inputmode="numeric"></div>
+    <p class="lbl"><span>Recargo no es margen<small>lo que le sumás al costo no es lo que te queda de cada venta</small></span></p>
+    <table class="conv"><thead><tr><th>Si le ponés de recargo</th><th>Te queda de cada venta</th></tr></thead>
+     <tbody><tr><td>30%</td><td>23,1%</td></tr><tr><td>50%</td><td>33,3%</td></tr><tr><td>100%</td><td>50%</td></tr></tbody></table>
+   </div>
+   <div>
+    <section class="card" aria-live="polite">
+     <span class="state" id="st"><i></i><span id="stt"></span></span>
+     <div class="big">
+      <div><p><b class="n c">7</b>Venta necesaria por mes</p><span class="num" id="nec"></span></div>
+      <div><p><b class="n c">8</b>Te falta por mes</p><span class="num m" id="gap"></span><p class="pc" id="gapp"></p></div>
+     </div>
+     <p class="mem" id="mem"></p>
+     <div class="gauge" aria-hidden="true">
+      <div class="track"><b id="z1"></b><b id="z2"></b><b id="z3"></b></div>
+      <div class="mk" id="m1"><em>Cubrís costos</em></div>
+      <div class="mk" id="m2"><em>Tu número (7)</em></div>
+      <div class="needle" id="nd"></div>
+     </div>
+     <div class="legend">
+      <span><i style="background:var(--z1)"></i>No cubrís tus costos</span>
+      <span><i style="background:var(--z2)"></i>Cubrís costos, no te pagás</span>
+      <span><i style="background:var(--z3)"></i>En tu número</span>
+      <span><i style="background:var(--mag);border-radius:6px"></i>Tus ventas (3)</span>
+     </div>
+     <p class="read" id="read1"></p>
+    </section>
+    <div class="tiles">
+     <div class="tl"><p><b class="n c">5</b>Te queda de cada venta</p><div class="v" id="mg"></div><div class="d" id="mgd"></div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PILAR 2 · ESTRUCTURA -->
+<section class="band" aria-labelledby="h2e">
+ <div class="wrap">
+  <span class="pill">Pilar 2 · Tu estructura</span>
+  <h2 id="h2e">¿Qué parte de la operación puede dejar de pasar por vos?</h2>
+  <p class="ask">Anotá las tareas que hiciste vos la semana pasada y que se repiten todas las semanas. Hasta cinco, las que más horas te llevan.</p>
+  <div class="grid">
+   <div class="in">
+    <p class="lbl"><b class="n">9</b><span>Lo que pasa por vos<small>tarea · horas por semana · ¿otra persona podría hacerla? · ¿está escrito cómo se hace?</small></span></p>
+    <div id="tasks"></div>
+    <label for="suelta"><b class="n">12</b><span>La primera que soltás<small>una sola; te sugerimos la que más horas te libera entre las que otra persona podría hacer</small></span></label>
+    <div class="f"><select id="suelta"></select></div>
+    <label for="regla"><span style="padding-left:32px">La regla en una línea <small>opcional · "Cuando pasa ___, se hace ___, me avisás solo si ___"</small></span></label>
+    <div class="f"><input id="regla" class="t" maxlength="140"></div>
+    <p class="lbl" id="quienl"><b class="n">13</b><span>A quién se la pasás</span></p>
+    <div class="seg" role="group" aria-labelledby="quienl"><button type="button" data-q="equipo">Alguien del equipo</button><button type="button" data-q="nuevo">Un puesto nuevo</button></div>
+    <div id="pbox" hidden>
+     <label for="puesto"><b class="n">14</b><span>Costo de ese puesto por mes<small>total, con cargas; si no lo sabés: sueldo de bolsillo × 1,6</small></span></label>
+     <div class="f"><span>$</span><input id="puesto" inputmode="numeric"></div>
+    </div>
+   </div>
+   <div>
+    <section class="card" aria-live="polite">
+     <div class="big">
+      <div><p><b class="n c">10</b>Horas por semana que pasan por vos</p><span class="num" id="htot"></span></div>
+      <div><p><b class="n c">11</b>Podrían dejar de pasar por vos</p><span class="num m" id="hsol"></span><p class="pc" id="hsolp"></p></div>
+     </div>
+     <div class="bar" aria-hidden="true"><b id="hbar" style="width:0"></b></div>
+     <div class="legend"><span><i style="background:var(--vio)"></i>Solo vos podés hacerlas hoy</span><span><i style="background:var(--z1)"></i>Otra persona podría hacerlas</span></div>
+     <p class="read" id="read2"></p>
+    </section>
+    <div class="tiles">
+     <div class="tl"><p>Tareas sin escribir</p><div class="v" id="sinw"></div><div class="d">si no está escrita, vuelve a vos</div></div>
+     <div class="tl" id="putl" hidden><p><b class="n c">15</b>Venta extra para pagar el puesto</p><div class="v" id="pu"></div><div class="d">más por mes, con tu margen de hoy</div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PILAR 3 · ROL -->
+<section class="band alt" aria-labelledby="h3r">
+ <div class="wrap">
+  <span class="pill">Pilar 3 · Tu rol</span>
+  <h2 id="h3r">¿Qué decisión de dueño venís postergando?</h2>
+  <p class="ask">Una decisión de dirección: algo que solo puede decidir el dueño y que cambia el rumbo de la empresa. No otra tarea operativa.</p>
+  <div class="grid">
+   <div class="in">
+    <label for="decision"><b class="n">16</b><span>La decisión que vengo postergando<small>una sola, concreta</small></span></label>
+    <div class="f"><input id="decision" class="t" maxlength="90"></div>
+    <label for="hdec"><b class="n">17</b><span>Horas por semana que me pide<small>para pensarla, armarla y empezar a ejecutarla</small></span></label>
+    <div class="f"><input id="hdec" inputmode="numeric"><span class="u">h</span></div>
+    <p class="lbl" id="ynl"><b class="n">19</b><span>¿Sé con qué número voy a medir si salió bien?</span></p>
+    <div class="yn" role="group" aria-labelledby="ynl"><button type="button" data-y="si">Sí</button><button type="button" data-y="no">No</button></div>
+   </div>
+   <div>
+    <section class="card" aria-live="polite">
+     <div class="big">
+      <div><p><b class="n c">18</b>Horas que recuperás por semana</p><span class="num" id="hrec"></span></div>
+      <div><p>Tu decisión te pide</p><span class="num m" id="hpide"></span></div>
+     </div>
+     <p class="read" id="read3"></p>
+    </section>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CIERRE -->
+<section class="band" aria-labelledby="hc">
+ <div class="wrap">
+  <span class="pill">Lo que te llevás</span>
+  <h2 id="hc">Tus tres respuestas</h2>
+  <div class="three">
+   <div class="card"><h3>Tu número</h3><p class="a" id="r1"></p><p class="s" id="r1s"></p></div>
+   <div class="card"><h3>Tu estructura</h3><p class="a" id="r2"></p><p class="s" id="r2s"></p></div>
+   <div class="card"><h3>Tu rol</h3><p class="a" id="r3"></p><p class="s" id="r3s"></p></div>
+  </div>
+  <div class="card open">
+   <h3>Lo que tu tablero todavía no resuelve</h3>
+   <p class="note">Hoy diste el primer paso de cada pilar con un promedio y una sola tarea. Esto es lo que queda abierto en tu empresa:</p>
+   <ul id="pend"></ul>
+  </div>
+  <div class="cta">
+   <p>Esto es lo que trabajamos en la mentoría Estructura CEO, con tu empresa completa y tus datos reales. Si querés ver si es para vos, agendá una llamada de 30 minutos con el equipo de HRSP.</p>
+   <a class="go" id="go" href="/agenda?origen=masterclass">Agendar mi llamada</a>
+   <p class="purl">Agendá tu llamada en hrstrategypartners.com.ar/agenda?origen=masterclass</p>
+  </div>
+  <div class="row">
+   <button type="button" class="btn p" id="print">Imprimir o guardar en PDF</button>
+   <button type="button" class="btn" id="clear">Borrar mis datos</button>
+  </div>
+  <p class="note" id="msg" aria-live="polite"></p>
+ </div>
+</section>
+
+<script>
+{
+const NT=5;
+const T0=()=>Array.from({length:NT},()=>({n:"",h:0,o:"",w:""}));
+const VACIO=()=>({memoria:0,fijos:0,sueldo:0,ventas:0,var:0,gan:0,tasks:T0(),suelta:-1,regla:"",quien:"",puesto:0,decision:"",hdec:0,yn:""});
+const CASO={memoria:0,fijos:7000000,sueldo:3500000,ventas:22000000,var:12100000,gan:1500000,
+ tasks:[{n:"Coordinar la agenda de las cuadrillas y avisar a los clientes",h:8,o:"si",w:"no"},{n:"Presupuestar cada trabajo",h:7,o:"si",w:"no"},{n:"Comprar repuestos e insumos",h:6,o:"si",w:"no"},{n:"Visitar a los clientes grandes",h:5,o:"no",w:"no"},{n:"Cobrar y seguir pagos",h:4,o:"si",w:"si"}],
+ suelta:0,regla:"",quien:"nuevo",puesto:1920000,decision:"Actualizar los contratos anuales de mantenimiento que no se revisan hace más de un año",hdec:4,yn:"no"};
+const DEMO=new URLSearchParams(location.search).get("caso")==="disertante";
+const KEY="tablero-masterclass-3pilares";
+const nums=["memoria","fijos","sueldo","ventas","var","gan","puesto","hdec"];
+const $=id=>document.getElementById(id);
+const money=n=>"$ "+Math.round(n).toLocaleString("es-AR");
+const short=n=>Math.abs(n)>=1e6?"$ "+(n/1e6).toLocaleString("es-AR",{maximumFractionDigits:1})+" M":money(n);
+const pct=n=>(n*100).toLocaleString("es-AR",{maximumFractionDigits:1})+"%";
+const hs=n=>n.toLocaleString("es-AR",{maximumFractionDigits:1})+" h";
+const parse=v=>+String(v).replace(/[^\d]/g,"")||0;
+let st=VACIO();
+if(DEMO){st=JSON.parse(JSON.stringify(CASO));$("demo").style.display="block"}
+else{try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){st={...VACIO(),...s};if(!Array.isArray(st.tasks)||st.tasks.length!==NT)st.tasks=T0()}}catch(e){}}
+const save=()=>{if(DEMO)return;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* tareas */
+$("tasks").innerHTML=st.tasks.map((_,i)=>`<div class="task">
+ <div class="r1"><div class="f"><input class="t" id="tn${i}" maxlength="60" aria-label="Tarea ${i+1}" placeholder="Tarea ${i+1}"></div>
+ <div class="f"><input id="th${i}" inputmode="numeric" aria-label="Horas por semana de la tarea ${i+1}"><span class="u">h</span></div></div>
+ <div class="r2"><div><span id="tol${i}">¿Otra persona podría?</span><div class="yn" role="group" aria-labelledby="tol${i}"><button type="button" data-i="${i}" data-k="o" data-v="si">Sí</button><button type="button" data-i="${i}" data-k="o" data-v="no">No</button></div></div>
+ <div><span id="twl${i}">¿Está escrita?</span><div class="yn" role="group" aria-labelledby="twl${i}"><button type="button" data-i="${i}" data-k="w" data-v="si">Sí</button><button type="button" data-i="${i}" data-k="w" data-v="no">No</button></div></div></div>
+</div>`).join("");
+
+const fill=()=>{
+ nums.forEach(k=>$(k).value=st[k]?st[k].toLocaleString("es-AR"):"");
+ $("decision").value=st.decision||"";$("regla").value=st.regla||"";
+ st.tasks.forEach((t,i)=>{$("tn"+i).value=t.n||"";$("th"+i).value=t.h?t.h.toLocaleString("es-AR"):""});
+};
+
+function calc(){
+ /* estados de botones */
+ document.querySelectorAll(".task .yn button").forEach(b=>b.setAttribute("aria-pressed",st.tasks[+b.dataset.i][b.dataset.k]===b.dataset.v));
+ document.querySelectorAll("[data-q]").forEach(b=>b.setAttribute("aria-pressed",st.quien===b.dataset.q));
+ document.querySelectorAll("[data-y]").forEach(b=>b.setAttribute("aria-pressed",st.yn===b.dataset.y));
+ $("pbox").hidden=st.quien!=="nuevo";
+
+ /* PILAR 1 */
+ const S=st.ventas,V=st.var,F=st.fijos,W=st.sueldo,G=st.gan,M=st.memoria;
+ const ok1=S>0&&V<S;
+ const m=ok1?1-V/S:0,eq=ok1?F/m:0,nec=ok1?(F+W+G)/m:0,gap=nec-S;
+ if(!ok1){
+  ["nec","gap","mg"].forEach(k=>$(k).textContent="—");["gapp","mgd","mem"].forEach(k=>$(k).textContent="");
+  $("st").className="state s1";
+  $("stt").textContent=!S?"Cargá lo que vendiste (casillero 3)":"Lo que te costó vender (4) supera lo que vendiste (3)";
+  $("read1").textContent=!S?"Los casilleros violetas se completan solos cuando cargues tus datos.":"Revisá el casillero 4: tiene que ser menor que el 3.";
+  ["z1","z2","z3"].forEach(k=>$(k).style.width="0");$("nd").style.left="0";$("m1").style.left="0";$("m2").style.left="0";
+ }else{
+  $("nec").textContent=short(nec);
+  $("gap").textContent=gap>0?short(gap):"$ 0";
+  $("gapp").textContent=gap>0?pct(gap/S)+" de lo que vendés":"Llegás a tu número";
+  $("mem").innerHTML=M?`Tu número de memoria (0): <b>${short(M)}</b>. Tu número con la cuenta hecha (7): <b>${short(nec)}</b>.`:"";
+  $("mg").textContent=pct(m);$("mgd").textContent="de cada $100 que entran, te quedan $"+Math.round(m*100);
+  let cls,tx;
+  if(S<eq){cls="s1";tx="Hoy no cubrís tus costos"}else if(S<nec){cls="";tx="Cubrís costos, pero no te pagás lo que corresponde"}else{cls="s3";tx="Estás en tu número"}
+  $("st").className="state "+cls;$("stt").textContent=tx;
+  const max=Math.max(S,nec,eq)*1.15,x=n=>Math.min(100,n/max*100);
+  $("z1").style.width=x(eq)+"%";$("z2").style.width=(x(nec)-x(eq))+"%";$("z3").style.width=(100-x(nec))+"%";
+  $("m1").style.left=x(eq)+"%";$("m2").style.left=x(nec)+"%";$("nd").style.left=x(S)+"%";
+  const close=Math.abs(x(nec)-x(eq))<14;
+  $("m1").querySelector("em").style.transform=close?"translateX(-90%)":"translateX(-50%)";
+  $("m2").querySelector("em").style.transform=close?"translateX(-10%)":"translateX(-50%)";
+  $("read1").textContent=gap>0
+   ?`Vendés ${short(S)} y necesitás ${short(nec)} para pagar los costos, tu sueldo y tu ganancia: te faltan ${short(gap)} por mes (${pct(gap/S)}).`
+   :`Vendés ${short(S)} y tu número es ${short(nec)}: estás ${short(-gap)} por encima.`;
+ }
+
+ /* PILAR 2 */
+ const T=st.tasks.map((t,i)=>({...t,i})).filter(t=>t.n||t.h);
+ const htot=T.reduce((a,t)=>a+t.h,0);
+ const hsol=T.filter(t=>t.o==="si").reduce((a,t)=>a+t.h,0);
+ const sinw=T.filter(t=>t.w!=="si").length;
+ const cand=T.filter(t=>t.o==="si"&&t.n).sort((a,b)=>b.h-a.h);
+ const sug=cand.length?cand[0].i:-1;
+ const named=T.filter(t=>t.n);
+ const sel=$("suelta");
+ const opts=[`<option value="-1">${sug>=0?"Sugerida: "+st.tasks[sug].n:"Primero anotá tus tareas (9)"}</option>`].concat(named.map(t=>`<option value="${t.i}">${t.n.replace(/[<>&"]/g,"")} · ${hs(t.h)}</option>`));
+ const html=opts.join("");if(sel.dataset.h!==html){sel.innerHTML=html;sel.dataset.h=html}
+ if(st.suelta>=0&&!(st.tasks[st.suelta]&&st.tasks[st.suelta].n))st.suelta=-1;
+ sel.value=String(st.suelta);
+ const ci=st.suelta>=0?st.suelta:sug;
+ const chosen=ci>=0?st.tasks[ci]:null;
+ $("htot").textContent=htot?hs(htot):"—";
+ $("hsol").textContent=htot?hs(hsol):"—";
+ $("hsolp").textContent=htot?pct(hsol/htot)+" de esas horas":"";
+ $("hbar").style.width=htot?(100-hsol/htot*100)+"%":"0";
+ $("sinw").textContent=T.length?`${sinw} de ${T.length}`:"—";
+ const C=st.puesto,nuevo=st.quien==="nuevo";
+ const pu=nuevo&&C&&ok1?C/m:0;
+ $("putl").hidden=!nuevo;
+ $("pu").textContent=pu?short(pu):(nuevo&&C&&!ok1?"completá 3 y 4":"—");
+ let r2="";
+ if(!T.length)r2="Cargá tus tareas en el casillero 9 y vas a ver cuántas horas por semana sostenés vos.";
+ else{
+  r2=`Por vos pasan ${hs(htot)} por semana en estas tareas. ${hsol?`${hs(hsol)} podrían hacerlas otras personas.`:"Hoy ninguna podría hacerla otra persona: ese es tu primer cuello de botella."}`;
+  if(chosen)r2+=` Empezás por soltar "${chosen.n}": ${hs(chosen.h)} por semana.`;
+  if(chosen&&chosen.w!=="si")r2+=st.regla?" Tu primera regla ya está escrita.":" Antes de soltarla, escribí la regla: si no está escrita, vuelve a vos.";
+  if(pu)r2+=` Pasarla a un puesto nuevo te pide vender ${short(pu)} más por mes.`;
+ }
+ $("read2").textContent=r2;
+
+ /* PILAR 3 */
+ const hrec=chosen?chosen.h:0,hd=st.hdec;
+ $("hrec").textContent=chosen?hs(hrec):"—";
+ $("hpide").textContent=hd?hs(hd):"—";
+ let r3="";
+ if(!st.decision)r3="Escribí la decisión en el casillero 16.";
+ else if(!chosen||!hd)r3="Completá la tarea que soltás (12) y las horas que te pide tu decisión (17).";
+ else if(hrec>=hd)r3=`Con las ${hs(hrec)} que recuperás te alcanza para "${st.decision}". Esas horas no se devuelven a la operación: van a esta decisión.`;
+ else r3=`Recuperás ${hs(hrec)} y tu decisión te pide ${hs(hd)}: te faltan ${hs(hd-hrec)} por semana. Con soltar una tarea no alcanza.`;
+ if(st.decision&&st.yn==="no")r3+=" Todavía no sabés con qué número vas a medirla.";
+ $("read3").textContent=r3;
+
+ /* CIERRE */
+ $("r1").textContent=ok1?`Vender ${short(nec)} por mes`:"Completá el pilar 1";
+ $("r1s").textContent=ok1?(gap>0?`Hoy vendés ${short(S)}: te falta ${pct(gap/S)}.`:`Hoy vendés ${short(S)}: ya llegás.`):"";
+ $("r2").textContent=chosen?`Soltar "${chosen.n}"`:"Completá el pilar 2";
+ $("r2s").textContent=chosen?`${hs(chosen.h)} por semana, a ${st.quien==="nuevo"?"un puesto nuevo":st.quien==="equipo"?"alguien del equipo":"definir quién"}${pu?`, que te pide vender ${short(pu)} más por mes`:""}.${st.regla?` Regla: ${st.regla}`:""}`:"";
+ $("r3").textContent=st.decision?`Decidir: ${st.decision}`:"Completá el pilar 3";
+ $("r3s").textContent=st.decision&&chosen&&hd?(hrec>=hd?`Con las ${hs(hrec)} por semana que recuperás.`:`Te pide ${hs(hd)} y recuperás ${hs(hrec)}.`):"";
+
+ const P=[];
+ P.push(["Tu número",ok1&&gap>0
+  ?`Te falta vender ${pct(gap/S)} más por mes y tu número sale de un margen promedio. No sabés qué servicio o qué cliente te deja más y cuál te hace perder, ni con qué combinación de precio, volumen y costos se cierra esa brecha.`
+  :"Tu número sale de un margen promedio. No sabés qué servicio o qué cliente te deja más y cuál te hace perder, ni cuánto vender de cada uno."]);
+ if(T.length){
+  const rest=T.filter(t=>t.i!==ci),hrest=rest.reduce((a,t)=>a+t.h,0);
+  P.push(["Tu estructura",`Soltás una tarea. Te ${rest.length===1?"queda 1":"quedan "+rest.length} con ${hs(hrest)} por semana que siguen pasando por vos, y ${sinw} de ${T.length} no están escritas. Tampoco sabés hasta dónde da tu equipo actual ni en qué orden sumar puestos.`]);
+ }else P.push(["Tu estructura","No tenés medido cuántas horas sostenés vos ni qué parte de la operación depende de que estés."]);
+ let rol="Qué decidís vos y qué ya no: no hay una regla escrita de quién aprueba qué y hasta qué monto.";
+ if(st.yn==="no")rol="Tu decisión no tiene un número que diga si salió bien. "+rol;
+ if(chosen&&hd&&hrec<hd)rol=`Te faltan ${hs(hd-hrec)} por semana para tu decisión. `+rol;
+ P.push(["Tu rol",rol]);
+ $("pend").innerHTML=P.map(([a,b])=>`<li><i>${a}</i><span>${b.replace(/[<>&]/g,"")}</span></li>`).join("");
+}
+
+nums.forEach(k=>{
+ $(k).addEventListener("input",e=>{st[k]=parse(e.target.value);save();calc()});
+ $(k).addEventListener("blur",e=>{e.target.value=st[k]?st[k].toLocaleString("es-AR"):""});
+});
+$("decision").addEventListener("input",e=>{st.decision=e.target.value.trim();save();calc()});
+$("regla").addEventListener("input",e=>{st.regla=e.target.value.trim();save();calc()});
+st.tasks.forEach((t,i)=>{
+ $("tn"+i).addEventListener("input",e=>{st.tasks[i].n=e.target.value.trim();save();calc()});
+ $("th"+i).addEventListener("input",e=>{st.tasks[i].h=Math.min(parse(e.target.value),99);save();calc()});
+ $("th"+i).addEventListener("blur",e=>{e.target.value=st.tasks[i].h||""});
+});
+document.querySelectorAll(".task .yn button").forEach(b=>b.addEventListener("click",()=>{const t=st.tasks[+b.dataset.i];t[b.dataset.k]=t[b.dataset.k]===b.dataset.v?"":b.dataset.v;save();calc()}));
+document.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{st.quien=st.quien===b.dataset.q?"":b.dataset.q;save();calc()}));
+document.querySelectorAll("[data-y]").forEach(b=>b.addEventListener("click",()=>{st.yn=st.yn===b.dataset.y?"":b.dataset.y;save();calc()}));
+$("suelta").addEventListener("change",e=>{st.suelta=+e.target.value;save();calc()});
+$("clear").addEventListener("click",()=>{st=DEMO?JSON.parse(JSON.stringify(CASO)):VACIO();if(!DEMO){try{localStorage.removeItem(KEY)}catch(e){}}fill();calc();$("msg").textContent=DEMO?"Se restauró el caso tipo.":"Tus datos se borraron de este dispositivo."});
+$("print").addEventListener("click",()=>{try{window.print()}catch(e){$("msg").textContent="Si no se abre la impresión, usá el menú del navegador: Imprimir › Guardar como PDF."}});
+fill();calc();
+}
+</script>
+</body>
+</html>
