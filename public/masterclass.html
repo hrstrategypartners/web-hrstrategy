@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Masterclass Primero la estructura, después la escala | HR Strategy Partners</title>
-<meta name="claude:search" content="Página de inscripción a una masterclass gratuita de 60 minutos para dueños de negocios. El nombre de la clase encabeza la página; muestra el tablero que el asistente completa en vivo, lo que se lleva (su número, las palancas que lo mueven, su próximo puesto y su rol), la objeción principal respondida y un formulario corto de tres campos que envía la inscripción por WhatsApp.">
+<meta name="claude:search" content="Página de inscripción a una masterclass gratuita de 60 minutos para dueños de pymes. El participante trae cuatro datos de su último mes y sale con tres respuestas sobre su empresa: su número (cuánto tiene que vender por mes), su estructura (la primera parte de la operación que deja de pasar por él) y su rol (la decisión de dueño que viene postergando, con día y hora). Formulario corto de tres campos que lleva al grupo de WhatsApp de la clase.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -64,7 +64,7 @@ input[aria-invalid=true]{border-color:var(--bad)}
 .rep{border:0;padding:0;margin:16px 0 0}.rep legend{font-weight:600;font-size:14px;padding:0}
 .opt{display:flex;align-items:center;gap:10px;font-weight:400;font-size:15px;margin-top:8px}.opt input{width:auto;min-height:0;margin:0}
 .alt{background:var(--panel)}
-.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:26px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:26px}
 .cols .card{padding:22px;box-shadow:none}
 .cols .lbl{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:700;color:var(--vio);line-height:1}
 .cols h3{margin-top:10px}
@@ -99,7 +99,7 @@ input[aria-invalid=true]{border-color:var(--bad)}
 .close{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .close .btn{width:auto;margin:0}
 footer{font-size:14px;color:var(--muted)}
-@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.hero,.two,.bridge{grid-template-columns:minmax(0,1fr)}.form{position:static}.agenda{grid-template-columns:minmax(0,1fr)}.hero{row-gap:0}.hero>div:first-child{display:contents}.form{order:1;margin-top:24px}.sheet{order:2}}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.hero,.two,.bridge{grid-template-columns:minmax(0,1fr)}.form{position:static}.agenda{grid-template-columns:minmax(0,1fr)}.hero{row-gap:0}.hero>div:first-child{display:contents}.form{order:1;margin-top:24px}.sheet{order:2}}
 @media(max-width:420px){.band{padding-left:14px;padding-right:14px}.head{font-size:13px}.cell{min-width:0;padding-left:8px}.data{grid-template-columns:minmax(0,1fr)}.close .btn{width:100%}}
 @media(max-width:600px){.cols,.role{grid-template-columns:minmax(0,1fr)}.phases,.data{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
@@ -111,8 +111,8 @@ footer{font-size:14px;color:var(--muted)}
   <div class="hero">
    <div>
     <h1 id="tema">Primero la estructura, después la escala</h1>
-    <p class="sub" id="titulo">En 60 minutos calculás cuánto tenés que vender por mes para pagar tu próximo puesto y dejar de ser el motor de tu negocio.</p>
-    <p class="lead">Traés los números de tu último mes y te vas con tu número, el sistema que lo mueve, lo que cuesta en ventas tu próximo puesto y el rol que te toca como CEO para dirigirlo sin depender de tus horas.</p>
+    <p class="sub" id="titulo">En 60 minutos, con los números de tu último mes, sabés cuánto tiene que vender tu empresa, qué parte deja de pasar por vos y qué decisión de dueño empezás a tomar.</p>
+    <p class="lead">Salís con tres respuestas calculadas con tus datos: tu número, tu estructura y tu rol. Van juntas, porque un número sin estructura te deja igual de atado, y una estructura sin número no sabés si la podés pagar.</p>
     <div class="meta" id="meta"></div>
 
     <div class="card top sheet" aria-label="Tu tablero de dirección, que completás en la clase">
@@ -121,7 +121,7 @@ footer{font-size:14px;color:var(--muted)}
      <div class="r"><div>Tu sueldo a valor de mercado<small>lo que costaría pagarle a alguien por tu trabajo</small></div><span class="cell">$ tu número</span></div>
      <div class="r"><div>Ganancia que querés por mes<small>lo que el negocio tiene que dejarte</small></div><span class="cell">$ tu número</span></div>
      <div class="r"><div>Margen que te deja cada venta<small>precio menos lo que te cuesta venderla</small></div><span class="cell">% tu número</span></div>
-     <div class="r res"><div><b>Ventas que necesitás por mes</b></div><span class="cell">$ tu meta</span></div>
+     <div class="r res"><div><b>Lo que tu empresa tiene que vender por mes</b></div><span class="cell">$ tu número</span></div>
      <p class="note">(costos fijos + tu sueldo + ganancia buscada) ÷ margen por venta</p>
     </div>
    </div>
@@ -140,7 +140,7 @@ footer{font-size:14px;color:var(--muted)}
      <input id="emp" name="emp" type="number" inputmode="numeric" min="0" step="1" required>
      <p class="err" id="e-emp"></p>
      <button class="btn" type="submit">Quiero mi lugar</button>
-     <p class="fine">Uso tus datos solo para enviarte el acceso y los recordatorios de esta clase. La clase se graba solo para uso interno; la grabación no se comparte.</p>
+     <p class="fine">Uso tus datos solo para enviarte el acceso y los recordatorios de esta clase. La clase se graba solo para mejorarla; la grabación no se comparte.</p>
     </form>
     <div class="done" id="done" aria-live="polite">
      <h2 id="d-t">Último paso</h2>
@@ -155,24 +155,23 @@ footer{font-size:14px;color:var(--muted)}
 
 <section class="band alt">
  <div class="wrap">
-  <h2>Un número no dirige una empresa. Te vas con lo que lo hace funcionar.</h2>
+  <h2>Tres respuestas sobre tu empresa, con tus datos.</h2>
   <div class="cols">
-   <div class="card"><div class="lbl">Tu número</div><h3>Venta necesaria y brecha</h3><p>Cuánto tenés que vender por mes para pagar tu trabajo a valor de mercado y quedarte con la ganancia que definiste, y cuánto te falta hoy para llegar.</p></div>
-   <div class="card"><div class="lbl">Tu sistema</div><h3>Las palancas que lo mueven</h3><p>Precio, costo de cada venta, costos fijos y volumen de ventas. Calculás cuánto mueve cada una tu número y cuál conviene tocar primero en tu negocio.</p></div>
-   <div class="card"><div class="lbl">Tu estructura</div><h3>Tu próximo puesto, en ventas</h3><p>Cuánto más tenés que vender por mes para pagar a la próxima persona que sumes, antes de contratarla.</p></div>
-   <div class="card"><div class="lbl">Tu rol</div><h3>Mirarlo cada lunes</h3><p>El dueño que dirige mira este número cada semana y decide con él: precio, qué vender y a quién sumar.</p></div>
+   <div class="card"><div class="lbl">Tu número</div><h3>Cuánto tiene que vender tu empresa</h3><p>Lo que tenés que vender por mes para pagar los fijos, tu sueldo a valor de mercado y la ganancia que elegís, y cuánto te falta hoy para llegar.</p></div>
+   <div class="card"><div class="lbl">Tu estructura</div><h3>Lo primero que deja de pasar por vos</h3><p>Filtrás lo que pasa por vos cada semana, elegís la primera tarea que soltás, la escribís como regla y calculás cuánto más tenés que vender para pagar a quien la tome.</p></div>
+   <div class="card"><div class="lbl">Tu rol</div><h3>La decisión que venís postergando</h3><p>Con las horas que recuperás, le ponés día y hora en tu agenda a una decisión de dueño que nadie más puede tomar.</p></div>
   </div>
  </div>
 </section>
 
 <section class="band">
  <div class="wrap two">
-  <div><h2>Para quién es</h2><p class="lead">Para emprendedores y dueños que todavía son el motor de su negocio y quieren dirigirlo con números.</p></div>
+  <div><h2>Para quién es</h2><p class="lead">Para dueños de pymes que venden bien, tienen clientes y todavía son el motor de su empresa.</p></div>
   <ul class="list">
    <li>Vendés más que el año pasado y no podés decir cuánto ganás.</li>
-   <li>Fijás precios mirando al mercado, no a tu margen.</li>
-   <li>Querés contratar a alguien y no sabés cuánto más tenés que vender para pagarlo.</li>
-   <li>Cada decisión de plata pasa por vos y la tomás sin un número de referencia.</li>
+   <li>Todo pasa por vos y, si soltás algo, se frena.</li>
+   <li>Querés sumar a alguien y no sabés cuánto más tenés que vender para pagarlo.</li>
+   <li>Hay una decisión de dueño que venís postergando porque nunca tenés la cabeza para sentarte.</li>
   </ul>
  </div>
 </section>
@@ -181,23 +180,21 @@ footer{font-size:14px;color:var(--muted)}
  <div class="wrap two">
   <p class="q">“No soy de números.”<span>No hace falta.</span></p>
   <div class="a">
-   <p>No necesitás saber de finanzas ni traer un balance. Alcanza con seis datos, los que ya tenés en tu cuaderno, tu sistema o tu contador:</p>
+   <p>No necesitás saber de finanzas ni traer un balance. Alcanza con cuatro datos de tu último mes, los que ya tenés en tu cuaderno, tu sistema o tu contador:</p>
    <div class="data">
-    <div><b>Lo que vendiste</b>total del mes</div>
-    <div><b>Tus costos fijos</b>lo que pagás vendas o no</div>
-    <div><b>Lo que te costó vender eso</b>mercadería, insumos, comisiones</div>
-    <div><b>La ganancia que querés</b>lo que el negocio tiene que dejarte por mes</div>
+    <div><b>Lo que vendiste</b>total del mes, sin IVA</div>
+    <div><b>Lo que te costó vender eso</b>mercadería o materiales, fletes, comisiones, ingresos brutos</div>
+    <div><b>Tus costos fijos</b>lo que pagás aunque no vendas nada</div>
     <div><b>Tu sueldo a valor de mercado</b>lo que le pagarías a alguien por hacer tu trabajo</div>
-    <div><b>Tu próximo puesto</b>cuánto te costaría por mes la persona que querés sumar</div>
    </div>
-   <p>Tené esos datos a mano el día de la clase. En vivo los cargás conmigo en tu tablero, que calcula solo y te queda guardado con tus números. El cálculo lo hago con vos, paso a paso y en vivo. Si un dato no lo tenés exacto, trabajamos con una estimación y te muestro cómo afinarlo después.</p>
+   <p>Tené esos datos a mano el día de la clase: dos días antes te los recordamos por el grupo. En vivo los cargás en tu tablero, que calcula solo y queda guardado en tu celular o tu computadora; nadie más lo ve. En el chat nunca vas a escribir montos. Si un dato no lo tenés exacto, estimalo: un número aproximado hoy vale más que uno exacto la semana que viene.</p>
   </div>
  </div>
 </section>
 
 <section class="band">
  <div class="wrap close">
-  <div><h2>Primero la estructura, después la escala.</h2><p class="lead">Una hora de trabajo sobre tu negocio real. Te vas con tu tablero completo y tus números calculados.</p></div>
+  <div><h2>Primero la estructura, después la escala.</h2><p class="lead">Una hora de trabajo sobre tu empresa real. Te vas con tu tablero completo y tus tres respuestas.</p></div>
   <a class="btn" href="#inscripcion">Reservar mi lugar</a>
  </div>
 </section>
