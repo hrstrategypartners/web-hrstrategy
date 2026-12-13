@@ -14,3 +14,10 @@
   for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Enlace limpio de la masterclass (QR de la última lámina, tablero y mensajes).
+# Sirve la misma agenda; la página reconoce la ruta y no muestra precios.
+[[redirects]]
+  from = "/agenda/masterclass"
+  to = "/agenda.html"
+  status = 200
