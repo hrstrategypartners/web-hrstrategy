@@ -1,6 +1,14 @@
 ---
+const criterio = [
+  { nombre: 'Deuda organizacional', texto: 'lo que quedó sin decidir y se paga igual, con intereses.' },
+  { nombre: 'Dependencia estratégica', texto: 'la empresa funciona mientras ciertas personas estén.' },
+  { nombre: 'Arquitectura invisible', texto: 'la estructura que la empresa ya tiene, aunque nadie la haya dibujado.' },
+  { nombre: 'Ambigüedad organizacional', texto: 'nadie sabe bien dónde termina su decisión.' },
+  { nombre: 'Complejidad acumulada', texto: 'cada parche que se sumó para resolver algo y nadie volvió a sacar.' }
+];
 const redes = [
-  { href: 'https://www.linkedin.com/in/carolinanavamuel/', etiqueta: 'LinkedIn de Carolina', icono: 'linkedin' },
+  { href: 'https://www.instagram.com/caronavamuel/', etiqueta: 'Instagram de Caro', icono: 'instagram' },
+  { href: 'https://www.linkedin.com/in/carolinanavamuel/', etiqueta: 'LinkedIn de Caro', icono: 'linkedin' },
   { href: 'https://www.linkedin.com/company/hr-strategy-partners/posts/?feedView=all', etiqueta: 'LinkedIn de la firma', icono: 'linkedin' },
   { href: 'https://www.instagram.com/hrstrategypartners/', etiqueta: 'Instagram de la firma', icono: 'instagram' }
 ];
@@ -13,7 +21,7 @@ const redes = [
       <div class="relative rounded-[22px] overflow-hidden bg-[#0C1630] min-h-[clamp(320px,34vw,520px)] max-md:min-h-[260px]">
         <img
           src="/images/carolina-navamuel.webp"
-          alt="Carolina Navamuel, Fundadora y CEO de HR Strategy Partners"
+          alt="Caro Navamuel, fundadora y CEO de HR Strategy Partners"
           class="absolute inset-0 w-full h-full object-cover block saturate-[.85]"
           style="object-position:50% 30%"
         />
@@ -22,22 +30,29 @@ const redes = [
       </div>
       <div class="group/bio bg-white rounded-[22px] p-[clamp(22px,2.4vw,34px)] shadow-card">
         <input type="checkbox" id="bio-mas" class="sr-only md:hidden peer/bio" aria-label="Mostrar la biografía completa" />
-        <h2 class="m-0 text-[clamp(26px,2.6vw,36px)] font-bold tracking-[-.5px] leading-[1.1] text-ink">Mgtr. Carolina Navamuel</h2>
-        <p class="mt-2 text-[15px] leading-[1.6] font-semibold text-brand-blue">Fundadora & CEO</p>
+        <h2 class="m-0 text-[clamp(26px,2.6vw,34px)] font-bold tracking-[-.5px] leading-[1.15] text-ink">Caro Navamuel</h2>
+        <p class="mt-2 mb-0 text-[15px] leading-[1.6] text-[#5C6B8A]"><span class="text-[#1B4E9F] font-normal">Fundadora y CEO</span> · Convirtiendo estructura en capacidad para crecer</p>
 
-        <div class="mt-5 grid gap-3.5 text-[15.5px] leading-[1.7] text-[#4A5568] [text-wrap:pretty]">
-          <p class="m-0">Carolina Navamuel es CEO de HR Strategy Partners, firma desde la que aporta su experiencia en arquitectura y evolución organizacional a empresas de infraestructura, manufactura y servicios profesionales que enfrentan los desafíos estructurales propios del crecimiento: decisiones que se concentran, responsabilidades que se superponen y operaciones que dependen demasiado de determinadas personas.</p>
-          <label for="bio-mas" class="md:hidden justify-self-start cursor-pointer text-[14px] font-bold text-brand-blue underline underline-offset-4 min-h-11 inline-flex items-center peer-focus-visible/bio:outline peer-focus-visible/bio:outline-2 peer-focus-visible/bio:outline-offset-2 peer-focus-visible/bio:outline-brand-blue">
+        <div class="mt-6 grid gap-3.5 text-[16px] leading-[1.7] text-[#4A5568] [text-wrap:pretty]">
+          <p class="m-0">Trabajo adentro de las empresas, en la parte que no se ve: cómo se organiza el trabajo, quién decide qué y cuánto cuesta cada decisión.</p>
+          <p class="m-0">Vengo de la minería, el petróleo, la construcción y la ingeniería, donde una mala decisión estructural tiene un costo concreto. Hoy acompaño a dueños de PyMEs del NOA a que su empresa funcione sin que tengan que estar en todo.</p>
+          <p class="m-0">Ese cambio empieza por quien dirige:</p>
+          <blockquote class="m-0 pl-4 border-l-2 border-brand-violet italic text-ink">“No puedes exigir disciplina a un equipo que te ve improvisar.”</blockquote>
+
+          <label for="bio-mas" class="md:hidden justify-self-start cursor-pointer text-[14px] font-semibold text-brand-blue underline underline-offset-4 min-h-11 inline-flex items-center peer-focus-visible/bio:outline peer-focus-visible/bio:outline-2 peer-focus-visible/bio:outline-offset-2 peer-focus-visible/bio:outline-brand-blue">
             <span class="group-has-[#bio-mas:checked]/bio:hidden">Leer más</span><span class="hidden group-has-[#bio-mas:checked]/bio:inline">Leer menos</span>
           </label>
-          <p class="m-0 max-md:hidden group-has-[#bio-mas:checked]/bio:block">Durante más de 15 años trabajó en industrias donde una mala decisión estructural tiene un costo concreto: minería, petróleo y construcción.</p>
-          <p class="m-0 max-md:hidden group-has-[#bio-mas:checked]/bio:block">Es Magíster en Project Management, con especialización en Arquitectura Organizacional. Cuenta con certificaciones internacionales emitidas por EGCI (Escuela de Gerencia, Valencia), Grupo Doctrina Qualitas y Sabal University, y un Máster en Transformación Digital.</p>
+
+          <div class="max-md:hidden group-has-[#bio-mas:checked]/bio:grid grid gap-3.5">
+            <p class="m-0">Y para cambiar algo, primero hay que ponerle nombre:</p>
+            <ul class="m-0 p-0 list-none grid gap-2">
+              {criterio.map((c) => (
+                <li><span class="font-normal text-[#1B4E9F]">{c.nombre}:</span> {c.texto}</li>
+              ))}
+            </ul>
+            <p class="m-0 mt-2 pt-4 border-t border-ink/10 text-[14px] text-[#5C6B8A]">Magíster en Project Management, con especialización en Arquitectura Organizacional. Certificaciones de EGCI (Escuela de Gerencia, Valencia), Grupo Doctrina Qualitas y Sabal University. Máster en Transformación Digital. Trabajo con Project Management, ISO 30414 y Topgrading.</p>
+          </div>
         </div>
-
-        <p class="mt-5 mb-0 text-[13px] font-bold text-[#5C6B8A]">Su trabajo parte de una premisa:</p>
-        <blockquote class="mt-2 mb-0 pl-4 border-l-[3px] border-[#2B8698] text-[17px] italic font-medium leading-[1.55] text-ink">Una empresa no puede crecer de manera sostenible si su funcionamiento depende permanentemente de quienes la sostienen.</blockquote>
-
-        <p class="mt-5 mb-0 text-[15.5px] leading-[1.7] text-[#4A5568] [text-wrap:pretty] max-md:hidden group-has-[#bio-mas:checked]/bio:block">Desde Salta, lidera proyectos de arquitectura y evolución organizacional con una metodología que combina Project Management, ISO 30414 y Topgrading, llevando cada intervención desde el diagnóstico hasta la implementación y la transferencia al equipo.</p>
 
         <ul class="mt-6 m-0 p-0 list-none flex flex-wrap gap-2.5">
           {redes.map((red) => (
