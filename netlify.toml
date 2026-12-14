@@ -21,3 +21,9 @@
   from = "/agenda/masterclass"
   to = "/agenda.html"
   status = 200
+
+# Ficha informativa del mail frío (enlace /estructura).
+[[redirects]]
+  from = "/estructura"
+  to = "/estructura.html"
+  status = 200

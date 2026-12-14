@@ -210,7 +210,7 @@ const CONFIG={
  fecha:"Jueves 14 de enero",         // próxima fecha; después cada 2 semanas
  hora:"19 h (hora Argentina)",
  grupo:"https://chat.whatsapp.com/FLvUkDM7TGvLWaExW0vdS7",   // link del grupo de WhatsApp de la masterclass (mismo grupo para 14/1 y 28/1)
- canal:"pauta",    // canal de origen que se registra en el CRM
+ canal:new URLSearchParams(location.search).get("origen")||"pauta",    // canal de origen que se registra en el CRM (?origen=web desde el inicio; sin parámetro = pauta)
  planilla:"https://script.google.com/macros/s/AKfycbwEZVXehPlWoc3TBUR5xxIzd0lYl35xOYp6ARyptYupwJKi1htXVmqgH0IZr5njl1s-/exec"   // Apps Script: guarda cada inscripto en la hoja "Masterclass" de la planilla de la agenda
 };
 
