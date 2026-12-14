@@ -207,7 +207,8 @@ footer{font-size:14px;color:var(--muted)}
 const CONFIG={
  tema:"Primero la estructura, después la escala",          // nombre de la masterclass
  titulo:"",        // reemplaza el título principal si hace falta
- fecha:"Jueves 14 de enero",         // próxima fecha; después cada 2 semanas
+ primera:"2027-01-14T19:00:00-03:00",   // primera clase; después jueves por medio a la misma hora
+ cupo:100,         // lugares por clase (el mismo número está en agenda.gs, CUPO)
  hora:"19 h (hora Argentina)",
  grupo:"https://chat.whatsapp.com/FLvUkDM7TGvLWaExW0vdS7",   // link del grupo de WhatsApp de la masterclass (mismo grupo para 14/1 y 28/1)
  canal:new URLSearchParams(location.search).get("origen")||"pauta",    // canal de origen que se registra en el CRM (?origen=web desde el inicio; sin parámetro = pauta)
@@ -218,7 +219,21 @@ const $=id=>document.getElementById(id);
 if(CONFIG.tema)$("tema").textContent=CONFIG.tema;
 if(CONFIG.titulo)$("titulo").textContent=CONFIG.titulo;
 const chip=(t,tbd)=>{const s=document.createElement("span");s.className="chip"+(tbd?" tbd":"");s.textContent=t;return s};
-$("meta").append(chip(CONFIG.fecha||"Fecha a confirmar",!CONFIG.fecha),chip(CONFIG.hora||"Horario a confirmar",!CONFIG.hora),chip("Gratuita"));
+/* Fecha de la clase: jueves por medio. La inscripción de la clase siguiente abre el viernes a las 0 h. */
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const T0=new Date(CONFIG.primera).getTime(),PASO=14*864e5;
+const nClase=Math.max(0,Math.ceil((Date.now()-5*36e5-T0)/PASO));
+const dia=new Date(T0+nClase*PASO-3*36e5);
+CONFIG.fecha="Jueves "+dia.getUTCDate()+" de "+MESES[dia.getUTCMonth()];
+$("meta").append(chip(CONFIG.fecha),chip(CONFIG.hora||"Horario a confirmar",!CONFIG.hora),chip("Gratuita"));
+
+/* Cupo completo: se cierra la inscripción hasta el día siguiente a la clase. */
+if(CONFIG.planilla){
+ fetch(CONFIG.planilla+"?cupo="+encodeURIComponent(CONFIG.fecha)).then(r=>r.json()).then(j=>{
+  if(typeof j.inscriptos!=="number"||j.inscriptos<CONFIG.cupo)return;
+  $("f").innerHTML="<h2>Cupo completo</h2><p class=\"s\">Los "+CONFIG.cupo+" lugares del "+CONFIG.fecha.toLowerCase()+" ya están ocupados. La inscripción vuelve a abrir al día siguiente de la clase.</p>";
+ }).catch(()=>{});
+}
 
 
 const fields=[
