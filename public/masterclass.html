@@ -103,6 +103,13 @@ footer{font-size:14px;color:var(--muted)}
 @media(max-width:420px){.band{padding-left:14px;padding-right:14px}.head{font-size:13px}.cell{min-width:0;padding-left:8px}.data{grid-template-columns:minmax(0,1fr)}.close .btn{width:100%}}
 @media(max-width:600px){.cols,.role{grid-template-columns:minmax(0,1fr)}.phases,.data{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<!-- Meta Pixel (HRSP Web) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1966889374295318');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1966889374295318&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
 <div class="band">
@@ -251,6 +258,7 @@ $("f").addEventListener("submit",e=>{
  if(bad>-1){$(fields[bad][0]).focus();return}
  const d=Object.fromEntries(fields.map(([id])=>[id,$(id).value.trim()]));
  if(CONFIG.planilla){try{fetch(CONFIG.planilla,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify({masterclass:{clase:CONFIG.fecha,nombre:d.nombre,whatsapp:d.wa,personas:d.emp,canal:CONFIG.canal}})})}catch(err){}}
+ if(window.fbq){fbq("track","Lead",{content_name:"Masterclass "+CONFIG.fecha})}
  const b=$("d-btn");
  if(CONFIG.grupo){b.href=CONFIG.grupo}else{b.removeAttribute("href");b.style.opacity=".5";$("d-warn").hidden=false}
  $("d-t").textContent="Último paso, "+d.nombre.split(" ")[0];
