@@ -4,7 +4,7 @@ export const programas = [
     imagen: '/images/programas/auditoria.webp',
     numero: 1,
     nivel: 'Diagnóstico',
-    nombre: 'Auditoría de Salud Organizacional',
+    nombre: 'Rayos X organizacional',
     subtitulo: 'Visibilidad ejecutiva completa en 15 días.',
     plazo: '15 días',
     descripcion: 'Visibilidad ejecutiva completa en 15 días. Diagnóstico de 30 minutos, sin costo.',
