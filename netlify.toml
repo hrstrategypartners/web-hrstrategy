@@ -27,3 +27,9 @@
   from = "/estructura"
   to = "/estructura.html"
   status = 200
+
+# Pantalla final del formulario de Meta de la masterclass: lleva al grupo de WhatsApp.
+[[redirects]]
+  from = "/grupo"
+  to = "/grupo.html"
+  status = 200
